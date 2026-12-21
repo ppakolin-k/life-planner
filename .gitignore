@@ -1,0 +1,3 @@
+.sbtest/
+*backup*.json
+.DS_Store
