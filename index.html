@@ -92,7 +92,7 @@ button.card{cursor:pointer;align-items:stretch}
 #toast button{background:transparent;color:var(--bg);border-color:transparent;text-decoration:underline}
 .grp{display:none}
 @media(min-width:900px){nav{overflow-y:auto;gap:2px}nav a{min-height:40px}.grp{display:block;font-size:13px;color:var(--mut);margin:16px 14px 4px}}
-#cap{display:flex;gap:8px;margin-bottom:24px;max-width:620px}
+#cap{display:flex;gap:8px;margin-bottom:24px;max-width:620px}#cap[hidden]{display:none}body[data-r=login] nav a{pointer-events:none;opacity:.4}
 #cap input{background:var(--soft);border-color:var(--soft)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}.seg button{border:0;min-height:38px;padding:0 14px;border-radius:9px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .wrap{overflow-x:auto;margin-top:20px}
