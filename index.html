@@ -391,7 +391,7 @@ V.dashboard=()=>{const t=todayS(),ys=Y+'-01-01',ye=Y+'-12-31',end=t<ye?t:ye,H=ha
   +'<h2>Best batches</h2>'+(bestB.length?'<div class="list">'+bestB.map(([,b])=>'<div class="li"><span>'+esc(b.name||'Batch')+'</span>'+dots(b.rating)+'</div>').join('')+'</div>':empty('Rate a batch to see your best ones.'))
   +'<h2>Learning now</h2>'+(lib.some(x=>x.status==='Learning')?'<div class="list">'+lib.filter(x=>x.status==='Learning').map(x=>'<div class="li"><span>'+esc(x.name||'Untitled')+'</span><span class="muted">'+(+x.hours?nf(x.hours)+' h':'')+'</span></div>').join('')+'</div>':empty('Nothing in progress.'))+'</div></div>'+backupH()};
 
-function render(){const a=document.activeElement,qa=a&&a.id==='qa'?{k:a.dataset.qa,v:a.value}:null;if(!qa&&a&&$('#view').contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=='checkbox'){dirty=true;return}dirty=false;
+function render(){const a=document.activeElement,qa=a&&a.id==='qa'?{k:a.dataset.qa,v:a.value}:null;if(!qa&&a&&$('#view').contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/^(checkbox|radio|file|button|submit)$/.test(a.type)){dirty=true;return}dirty=false;
   $('#cap').hidden=needLogin;if(needLogin){$('#view').innerHTML=loginH();document.body.dataset.r='login';return}
   keepQa=true;
   const r=route();document.querySelectorAll('#nav a').forEach(x=>x.toggleAttribute('aria-current',x.getAttribute('href')==='#'+r));
