@@ -92,7 +92,7 @@ button.card{cursor:pointer;align-items:stretch}
 #toast button{background:transparent;color:var(--bg);border-color:transparent;text-decoration:underline}
 .grp{display:none}
 @media(min-width:900px){nav{overflow-y:auto;gap:2px}nav a{min-height:40px}.grp{display:block;font-size:13px;color:var(--mut);margin:16px 14px 4px}}
-#cap{display:flex;gap:8px;margin-bottom:24px;max-width:620px}#cap[hidden]{display:none}body[data-r=login] nav a{pointer-events:none;opacity:.4}
+#cap{display:flex;gap:8px;margin-bottom:24px;max-width:620px}#cap[hidden]{display:none}body[data-r=login] nav{display:none}body[data-r=login] .app{grid-template-columns:minmax(0,1fr)}body[data-r=login] main{margin:0 auto}
 #cap input{background:var(--soft);border-color:var(--soft)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}.seg button{border:0;min-height:38px;padding:0 14px;border-radius:9px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .wrap{overflow-x:auto;margin-top:20px}
@@ -138,7 +138,7 @@ body[data-r=plan] main{max-width:1500px}@media(min-width:900px){body[data-r=plan
 @media(prefers-reduced-motion:no-preference){.tile,.cg button,.hm button,.chip{transition:background-color .15s,color .15s}}
 </style>
 </head>
-<body>
+<body data-r="login">
 <div class="app">
 <nav id="nav" aria-label="Sections"><div class="brand">Life Planner</div><p class="grp">Productivity</p><a href="#today">Today</a><a href="#plan">Plan</a><a href="#habits">Habits</a><a href="#routines">Routines</a><a href="#projects">Projects</a><a href="#notes">Notes</a><p class="grp">Vision</p><a href="#year">Year</a><a href="#goals">Goals</a><p class="grp">Self-care</p><a href="#challenges">Challenges</a><a href="#workouts">Workouts</a><p class="grp">Lifestyle</p><a href="#library">Library</a><a href="#ferment">Ferment</a><p class="grp">Review</p><a href="#dashboard">Dashboard</a></nav>
 <main><form id="cap" autocomplete="off"><input id="capi" placeholder="Catch a thought, sort it later" aria-label="Catch a thought into the Inbox" enterkeyhint="done"><button type="submit">Add</button></form><div id="view"><p class="muted">Loading your planner…</p></div></main>
