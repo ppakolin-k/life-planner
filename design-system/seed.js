@@ -30,3 +30,5 @@ S.weeks[isoKey(a(-7))]={focus:'Finish the outline',win:'Sent the draft early',le
 
 (()=>{S.recipes.s1={name:'Sample ginger brew',kind:'Kombucha',stage:'F2',status:'Testing',base:'Tea',vol:500,notes:'Made-up recipe for the design system.',items:[{n:'Black tea',w:300},{n:'Ginger juice',w:40},{n:'Sugar',w:25}],trials:[{id:'t1',name:'Test 1',items:[{n:'Black tea',w:280},{n:'Ginger juice',w:60}],change:'More ginger',result:'Sharper'}]};
 S.batches.b1={name:'Sample batch',recipe:'s1',status:'F2',f2:add(todayS(),-2),f2d:4}})();
+S.config.values={list:[{id:'v1',n:'Freedom',why:'Choosing how I spend my day.',act:'Keep Friday afternoons free.'},{id:'v2',n:'Creativity'},{id:'v3',n:'Family'},{id:'v4',n:'Health',why:'Energy for everything else.'},{id:'v5',n:'Learning'},{id:'v6',n:'Slow living'}]};S.goals.g1.vals=['v4'];S.goals.g3.vals=['v2','v1'];
+S.config.wcA={d:'2026-10-12',yr:2027,at:1,all:'Busy, but calmer than spring.',next:'Leave work by six twice a week',areas:Object.fromEntries(areas().map((a,i)=>[a.id,{n:a.n,now:3+i%4,m:7,does:i?'':'Walks',going:''}]))};
