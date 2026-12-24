@@ -35,3 +35,9 @@ S.config.wcA={d:'2026-10-12',yr:2027,at:1,all:'Busy, but calmer than spring.',ne
 
 S.config.od2027={p1:{t:'Lead designer, slower weeks, half marathons',y:{0:'Finish the portfolio\nRun a half marathon',1:'Lead a small design team',2:'Four-day week\nTwo months in Japan',4:'Teach one course a year'},q:'Would leading mean I design less?\nWho would I learn from?',res:8,like:6,conf:8,coh:6},p2:{t:'A small kombucha bar by the sea',y:{0:'Sell at one weekend market',1:'Rent a tiny kitchen',3:'Open the bar'},q:'Can it pay for a normal life?',res:3,like:9,conf:4}};
 S.goals.g4={name:'Sell at one weekend market',area:'money',year:2027,status:'Not started',plan:'od2027.p2',created:6};
+
+/* made-up covers, drawn here */
+{const pic=f=>{const c=document.createElement('canvas');c.width=480;c.height=360;f(c.getContext('2d'));return c.toDataURL('image/jpeg',.8)},R=(x,c,...a)=>{x.fillStyle=c;x.fillRect(...a)};
+S.config.odcA={src:pic(x=>{R(x,'#d9d4cc',0,0,480,360);R(x,'#6b5a48',40,250,400,14);R(x,'#f7f5f1',160,120,170,118);R(x,'#33302c',236,238,18,14);R(x,'#9aa58c',370,190,44,60)})};
+S.config.odcB={src:pic(x=>{R(x,'#bcd6e6',0,0,480,360);R(x,'#4f8fb3',0,210,480,70);R(x,'#ecdfc6',0,280,480,80);R(x,'#7a4a2b',90,190,130,100);R(x,'#c8553d',78,170,154,26);x.fillStyle='#f4c95d';x.beginPath();x.arc(360,110,40,0,7);x.fill()})};
+S.config.od2027.p1.pic='odcA';S.config.od2027.p2.pic='odcB'}
