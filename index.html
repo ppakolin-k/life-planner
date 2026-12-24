@@ -151,7 +151,7 @@ button.card{display:flex;align-items:flex-start}button.card:hover{border-color:v
 :is(.slip,#cap) textarea::placeholder{color:var(--sticky-t)}
 :is(.slip,#cap) textarea:focus-visible{box-shadow:none}
 /* quick capture */
-#fab{position:fixed;right:24px;bottom:24px;z-index:9;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:var(--r);background:var(--cobalt);color:#fff;gap:10px}#fab:hover{background:var(--cobalt-d)}#fab[hidden]{display:none}#fab svg{width:20px;height:20px}
+#fab{position:fixed;right:24px;bottom:24px;z-index:9;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:var(--r);background:var(--lime);color:var(--ink);gap:10px}#fab:hover{background:var(--lime-d)}#fab[hidden]{display:none}#fab svg{width:20px;height:20px}
 #cap{position:fixed;right:24px;bottom:90px;z-index:10;width:min(360px,calc(100vw - 32px));padding:30px 20px 20px;border:1px solid var(--sticky-l)}#cap[hidden]{display:none}
 #cap .hint{font-size:var(--f2);margin:4px 0 10px}#cap textarea{min-height:96px}#cap .row{margin-top:16px;justify-content:space-between}#cap .row .row{margin:0}#cap .lnk{font-size:var(--f2);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:699px){#fab,#cap{right:16px}#fab{bottom:16px}#cap{bottom:82px}#toast{bottom:84px}}
@@ -356,7 +356,7 @@ h2.lwn{margin:0;padding:6px 0 0;border:0;font-size:var(--f4);overflow-wrap:anywh
 @media(max-width:699px){#sf .shh{padding:16px 20px 12px}#sf .shb{padding:4px 20px 20px}#sf .shf{padding:12px 20px calc(12px + env(safe-area-inset-bottom))}#sf .shf button{min-height:44px}#sf .shf button:not(.dng){flex:1}}
 #fab{border-radius:var(--r-p);padding:0 24px 0 20px}
 /* ===== 20. Pickers: our own dropdown, calendar and time list (Ant Design pattern, our tokens) ===== */
-:root{--cobalt-l:#ECEEFB;--r-l:12px}
+:root{--cobalt-l:#ECEEFB;--r-l:12px;--lime-d:#A8C843}
 .pk{position:relative;display:block;width:100%}.row .pk{width:auto}
 .pk>.nat{position:absolute;left:0;bottom:0;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
 .pkc{padding-right:40px;text-overflow:ellipsis}button.pkc{width:100%;padding-left:12px;min-height:44px;justify-content:flex-start;font-size:var(--f3);font-weight:400;text-align:left}button.pkc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}button.pkc:hover{border-color:var(--line2)}
