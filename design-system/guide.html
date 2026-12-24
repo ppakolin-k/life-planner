@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Life Planner design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- The app's own styles, copied in by build.py. Edit them in ../index.html, never here. -->
+<style>/*APP_CSS*/</style>
+<!-- Layout of this guide only -->
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:72px}@media(min-width:900px){html{scroll-padding-top:24px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+main{max-width:1320px}
+.g-s{margin-top:var(--g4)}.g-s>h2{margin-top:72px;font-size:var(--f5)}.g-s:first-of-type>h2{margin-top:0;padding-top:0;border:0}
+.g-lead{max-width:68ch;color:var(--mut)}
+.g-b{margin-top:var(--g5)}.g-b>h3{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}.g-n{font-size:var(--f1);color:var(--mut);font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+.g-b>p{max-width:68ch;color:var(--mut);font-size:var(--f2);margin-bottom:var(--g3)}
+.g-sw{display:grid;gap:var(--g3);grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}.g-sw i{display:block;height:72px;border:1px solid var(--line);border-radius:var(--r-m);margin-bottom:8px}.g-sw b,.g-sw span{display:block;font-size:var(--f2)}.g-sw span{color:var(--mut)}
+.g-row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px var(--g4);align-items:center;padding:var(--g3) 0;border-bottom:1px solid var(--line)}@media(min-width:700px){.g-row{grid-template-columns:200px minmax(0,1fr)}}.g-row:first-of-type{border-top:1px solid var(--ink)}.g-row>span{font-size:var(--f2);color:var(--mut)}.g-row>span b{color:var(--ink);display:block}
+.g-two{display:grid;gap:var(--g3);grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.g-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g-ics{display:grid;gap:var(--g2);grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.g-ic{display:grid;justify-items:center;gap:8px;font-size:var(--f1);color:var(--mut);text-align:center}.g-ic svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.g-gm .gm{width:28px;height:28px}
+.g-t{display:grid;gap:var(--g3) var(--g4);grid-template-columns:minmax(0,1fr);margin-top:var(--g5);padding-top:var(--g3);border-top:1px solid var(--line)}@media(min-width:1100px){.g-t{grid-template-columns:minmax(0,1fr) 300px}.g-t>.g-d{grid-column:2;grid-row:1}}
+.g-t ul{margin:12px 0 0;padding-left:18px;font-size:var(--f2);display:grid;gap:8px}.g-t .g-use{font-size:var(--f2);color:var(--mut);margin-top:4px}
+.g-f{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--page)}.g-f iframe{border:0;display:block;transform-origin:0 0}.g-f.m{justify-self:center}
+.g-sheet{border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}.g-sheet .cfm{width:100%;max-width:440px;padding:24px}
+.g-sheet.sheet{position:static;display:block;max-width:440px}
+.g-tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--g3)}
+.g-tb{width:100%;border-collapse:collapse;font-size:var(--f2)}.g-tb th,.g-tb td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}.g-tb th{font-weight:600}.g-tb thead th{border-color:var(--ink)}
+.g-bar i{display:block;height:16px;background:var(--cobalt)}
+</style>
+</head>
+<body data-r="guide" data-w="center">
+<div class="app">
+<nav aria-label="Guide sections"><div class="brand">Design system</div><a href="#found">Foundations</a><a href="#comp">Components</a><a href="#temp">Page templates</a><a href="#rules">Rules</a></nav>
+<main>
+<div class="top"><div><p class="eyebrow">Life Planner</p><h1>Design system</h1><p class="sub">ทุกอย่างในหน้านี้ใช้สไตล์ตัวเดียวกับแอปจริง อ้างอิงด้วยรหัสได้เลย เช่น C3 หรือ T5</p></div></div>
+
+<section class="g-s" id="found"><h2>Foundations</h2>
+<div class="g-b"><h3><span class="g-n">F1</span>Surfaces and text</h3><p>พื้นเทาอ่อน การ์ดขาว เส้นบาง ไม่มีเงา</p><div class="g-sw">
+<div><i style="background:var(--page)"></i><b>Page</b><span>#F4F5F3</span></div><div><i style="background:var(--bg)"></i><b>Card</b><span>#FFFFFF</span></div><div><i style="background:var(--ink)"></i><b>Ink</b><span>#252525 ข้อความหลัก</span></div><div><i style="background:var(--mut)"></i><b>Muted</b><span>#6E6E6E ข้อความรอง</span></div><div><i style="background:var(--line)"></i><b>Line</b><span>#D6D8D4 เส้นและขอบ</span></div><div><i style="background:var(--track)"></i><b>Track</b><span>#E3E5E1 พื้นแถบและ badge</span></div></div></div>
+<div class="g-b"><h3><span class="g-n">F2</span>Colours</h3><p>น้ำเงินใช้กับสิ่งที่กดหรือกำลังเลือก เขียวใช้กับสิ่งที่ทำเสร็จ แดงใช้กับการลบและข้อผิดพลาดเท่านั้น</p><div class="g-sw">
+<div><i style="background:var(--cobalt)"></i><b>Cobalt</b><span>#4059DB ปุ่มหลัก</span></div><div><i style="background:var(--lime)"></i><b>Lime</b><span>#B7D653 เสร็จแล้ว</span></div><div><i style="background:var(--orange)"></i><b>Orange</b><span>#F07855 ถึงกำหนด</span></div><div><i style="background:var(--coral)"></i><b>Coral</b><span>#D95A78</span></div><div><i style="background:var(--violet)"></i><b>Violet</b><span>#9B80D8</span></div><div><i style="background:var(--sticky)"></i><b>Sticky</b><span>#FFE45C กระดาษโน้ต</span></div><div><i style="background:var(--dng)"></i><b>Danger</b><span>#B42318 ลบ, ผิดพลาด</span></div></div></div>
+<div class="g-b"><h3><span class="g-n">F3</span>Goal marks</h3><p>แต่ละ Goal มีสีและรูปทรงประจำตัว ใช้คู่กันเสมอ เพื่อให้แยกได้โดยไม่ต้องพึ่งสีอย่างเดียว</p><div class="row g-gm" style="gap:24px">{{mark0}}{{mark1}}{{mark2}}{{mark3}}{{mark4}}{{mark5}}</div></div>
+<div class="g-b"><h3><span class="g-n">F4</span>Type</h3><p>Inter สำหรับอังกฤษ IBM Plex Sans Thai สำหรับไทย มี 6 ขนาด ส่วนหัวหน้าเพจยืดตามจอ</p>
+<div class="g-row"><span><b>Page title</b>38 ถึง 68 px</span><h1>วันพุธ Wednesday</h1></div>
+<div class="g-row"><span><b>Number</b>48 px</span><b class="big">2 / 11</b></div>
+<div class="g-row"><span><b>Day number</b>28 px</span><span style="font-size:var(--f5);font-weight:600;color:var(--ink)">24</span></div>
+<div class="g-row"><span><b>Section title</b>20 px, หนา</span><b style="font-size:var(--f4)">Current goals เป้าหมายตอนนี้</b></div>
+<div class="g-row"><span><b>Body and card title</b>16 px</span><p>Pick three case studies เลือกผลงาน 3 ชิ้น</p></div>
+<div class="g-row"><span><b>Buttons, labels, small text</b>14 px</span><p class="sm">Due Wed 31 Mar กำหนดวันพุธ</p></div>
+<div class="g-row"><span><b>Caption</b>12 px, ตัวพิมพ์ใหญ่</span><p class="cap" style="margin:0">This week</p></div></div>
+<div class="g-b"><h3><span class="g-n">F5</span>Spacing</h3><p>การ์ดเล็กเว้น 16 px การ์ดใหญ่เว้น 24 px และลดเหลือ 16 px บนมือถือ เท่ากันทุกด้าน</p><div class="g-bar">
+<div class="g-row"><span><b>4</b>ชิ้นที่ติดกัน</span><i style="width:4px"></i></div><div class="g-row"><span><b>8</b>ระหว่างปุ่ม</span><i style="width:8px"></i></div><div class="g-row"><span><b>12</b>ในกลุ่มเดียวกัน</span><i style="width:12px"></i></div><div class="g-row"><span><b>16</b>ระหว่างการ์ด, ในการ์ดเล็ก</span><i style="width:16px"></i></div><div class="g-row"><span><b>24</b>ในการ์ดใหญ่</span><i style="width:24px"></i></div><div class="g-row"><span><b>40</b>ระหว่าง section</span><i style="width:40px"></i></div></div></div>
+<div class="g-b"><h3><span class="g-n">F6</span>Corners</h3><p>ยิ่งชิ้นใหญ่ มุมยิ่งโค้ง ส่วน pill ใช้กับ badge และปุ่มลอยเท่านั้น</p><div class="g-sw"><div><i style="border-radius:var(--r-s);background:var(--bg)"></i><b>4</b><span>ป้าย, checkbox</span></div><div><i style="border-radius:var(--r-m);background:var(--bg)"></i><b>6</b><span>ปุ่ม, ช่องกรอก</span></div><div><i style="border-radius:var(--r);background:var(--bg)"></i><b>8</b><span>การ์ด, pop up</span></div><div><i style="border-radius:var(--r-p);background:var(--bg)"></i><b>Pill</b><span>badge, Jot it down</span></div></div></div>
+<div class="g-b"><h3><span class="g-n">F7</span>Icons</h3><p>เส้นสีเดียว ไม่ลงสี ปลายมน</p><div class="g-ics"><!--ICONS--></div></div>
+</section>
+
+<section class="g-s" id="comp"><h2>Components</h2>
+<div class="g-b"><h3><span class="g-n">C1</span>Buttons</h3><p>ปุ่มหลักสีน้ำเงินมีได้ปุ่มเดียวในแต่ละกลุ่มปุ่ม</p>
+<div class="g-row"><span><b>Primary</b>การกระทำหลัก</span><div class="row"><button class="pri">Create</button><button class="pri" disabled>Create</button></div></div>
+<div class="g-row"><span><b>Secondary</b>ทางเลือกอื่น</span><div class="row"><button>Cancel</button><button disabled>Cancel</button></div></div>
+<div class="g-row"><span><b>Danger</b>เปิด pop up ยืนยันก่อนเสมอ</span><div class="row"><button class="dng">Delete</button><button class="dng" disabled>Delete</button></div></div>
+<div class="g-row"><span><b>Danger, confirmed</b>ใช้ใน pop up ยืนยันเท่านั้น</span><div class="row"><button class="dng on">Remove</button></div></div>
+<div class="g-row"><span><b>Small</b>ในแถวรายการ</span><div class="row"><button class="mini">Tomorrow</button></div></div>
+<div class="g-row"><span><b>Add in a list</b>ท้ายรายการ</span><div><button class="addb">+ Add</button></div></div>
+<div class="g-row"><span><b>See more</b>หัวการ์ด ขวาสุด ไม่มีกรอบ</span><div><a class="see" style="margin:0" href="#comp">See more<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></div>
+<div class="g-row"><span><b>Floating</b>มีปุ่มเดียวในแอป</span><div><button id="fab" style="position:static">Jot it down</button></div></div></div>
+<div class="g-b"><h3><span class="g-n">C2</span>Badges</h3><p>ใช้เลือกหัวข้อ ปุ่มเพิ่มเป็น badge เส้นประต่อท้ายเสมอ</p><div class="bdgs" data-one><button class="bdg" aria-pressed="true">Health</button><button class="bdg" aria-pressed="false">Work</button><button class="bdg" aria-pressed="false">Money</button><button class="bdg new"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 1.500v9M1.500 6h9"/></svg>Add area</button></div></div>
+<div class="g-b"><h3><span class="g-n">C3</span>View switch and filters</h3><p>แถบติดกันใช้สลับมุมมองของข้อมูลเดิม ส่วนปุ่มแยกใช้กรองรายการ</p><div class="row" style="gap:24px"><div class="seg" data-one><button aria-pressed="false">Day</button><button aria-pressed="true">Week</button><button aria-pressed="false">Month</button></div><div class="chips" style="margin:0" data-one><button class="chip" aria-pressed="true">All</button><button class="chip" aria-pressed="false">Learning</button><button class="chip" aria-pressed="false">Done</button></div></div></div>
+<div class="g-b"><h3><span class="g-n">C4</span>Fields</h3><p>* อยู่หลังชื่อช่องที่ต้องกรอกเท่านั้น ไม่เขียนคำว่า optional ข้อความเตือนอยู่ใต้ช่องนั้น</p><div class="g-two"><div class="pn"><label for="g1" style="margin-top:0">Goal<span class="rq" aria-hidden="true"> *</span></label><input id="g1" value="Half marathon"><label for="g2">Status</label><select id="g2"><option>In progress</option><option>Done</option></select><label for="g3">Due</label><input id="g3" type="date" value="2027-06-20"></div><div class="pn"><label for="g4" style="margin-top:0">Goal<span class="rq" aria-hidden="true"> *</span></label><input id="g4" aria-invalid="true" aria-describedby="g4e"><p class="ferr" id="g4e">Enter a name</p><label for="g5">Why it matters</label><textarea id="g5" placeholder="A reason worth remembering"></textarea></div></div></div>
+<div class="g-b"><h3><span class="g-n">C5</span>Checks</h3><p>สี่เหลี่ยมคือ Task วงกลมคือ Habit</p><div class="g-two"><div class="pn"><div class="it"><button class="ck" aria-pressed="true" aria-label="Done"></button><span class="tt">Book dentist</span></div><div class="it"><button class="ck" aria-pressed="false" aria-label="Done"></button><span class="tt"><span class="t">10:00</span>Design review<small>{{mark0}} Portfolio site</small></span></div></div><div class="pn"><button class="hrow" aria-pressed="true"><span>Water 2 L</span><span class="sq"></span></button><button class="hrow" aria-pressed="false"><span>Read 20 min</span><span class="sq"></span></button></div></div></div>
+<div class="g-b"><h3><span class="g-n">C6</span>Tags and progress</h3><p>ป้ายต้องบอกว่ากำลังอธิบายอะไร และวางติดกับสิ่งนั้น</p><div class="pn"><div class="row"><span class="tag">F1</span><span class="tag o">Planned</span><span class="tag g-ok">Done</span><span class="tag due">Due</span></div><div style="max-width:420px;margin-top:16px;display:grid;gap:12px"><span class="bar k0"><span style="width:45%"></span></span><span class="bar"><span style="width:100%"></span></span></div></div></div>
+<div class="g-b"><h3><span class="g-n">C7</span>Cards</h3><p>กว้างเต็มพื้นที่เสมอ การ์ดที่กดได้จะมีขอบเข้มเมื่อวางเมาส์</p><div class="grid"><button class="card k0"><span style="display:block;width:100%"><span class="row sp"><span class="row">{{mark0}}<b>Portfolio refresh</b></span><span class="muted">In progress</span></span><span class="bar" style="margin:12px 0 8px"><span style="width:33%"></span></span><span class="muted">1 of 3 projects done</span></span></button><div class="empty">No goals yet. Start with one thing you would like to be true by the end of the year.</div></div>
+<p style="margin:24px 0 12px">การ์ดสรุปที่มีหน้าเต็มของตัวเอง: หัวข้อ แล้วคำอธิบายบรรทัดถัดมา ส่วน See more อยู่ขวาสุดของการ์ด ไม่วางปุ่มนี้บนหัวหน้าเพจ</p>
+<section class="sheetp"><div class="band m"><div><h2>Today</h2><span>2 of 5 done</span></div><a class="see" href="#comp" aria-label="See more: Today">See more<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div class="inn"><div class="it"><button class="ck" aria-pressed="true" aria-label="Done"></button><span class="tt">Book dentist</span></div></div></section></div>
+<div class="g-b"><h3><span class="g-n">C8</span>Sticky note</h3><p>ใช้เมื่อเป็นความคิดสั้นๆ ที่ยังไม่ต้องจัดหมวดเท่านั้น</p><div class="slip" style="max-width:360px"><p class="lab">Jot it down</p><textarea placeholder="What’s on your mind?" aria-label="Sample note"></textarea></div></div>
+<div class="g-b"><h3><span class="g-n">C9</span>Confirm popup</h3><p>บอกว่าจะลบอะไรและจะเกิดอะไรขึ้น ปุ่มใช้คำกริยาจริง ไม่ใช่ OK</p><div class="g-sheet sheet" style="background:var(--bg)"><div class="cfm" style="margin:0"><h3>Remove “Travel”?</h3><p class="muted">Goals and habits in this area are kept, without an area.</p><div class="row"><button>Cancel</button><button class="dng on">Remove</button></div></div></div></div>
+<div class="g-b"><h3><span class="g-n">C10</span>Canvas toolbar</h3><p>ไอคอนอย่างเดียว ชื่อขึ้นเมื่อวางเมาส์หรือเลื่อนไปถึงด้วยคีย์บอร์ด</p><div style="padding-top:32px"><div class="vtb" style="position:static;margin:0"><button aria-label="Add note" data-tip="Note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8l-6 6H6a2 2 0 0 1-2-2zM20 14h-4a2 2 0 0 0-2 2v4"/></svg></button><button aria-label="Add picture" data-tip="Picture"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="M4 17l4.500-4.500 3.500 3.500 3-3 5 5"/></svg></button></div></div></div>
+</section>
+
+<section class="g-s" id="temp"><h2>Page templates</h2><p class="g-lead">ทุกกรอบคือหน้าจริงของแอปพร้อมข้อมูลสมมติ กดเล่นได้ ข้อมูลไม่ถูกบันทึก</p>
+<div class="g-tools"><div class="seg" id="dev" data-one role="group" aria-label="Screen size"><button data-m="0" aria-pressed="true">Desktop</button><button data-m="1" aria-pressed="false">Mobile</button></div></div>
+<div id="tl"></div>
+</section>
+
+<section class="g-s" id="rules"><h2>Rules</h2>
+<div class="g-b"><h3><span class="g-n">R1</span>Popup or full page</h3><p>ใช้ pop up เป็นหลัก เปลี่ยนเป็นเต็มหน้าเมื่อต้องเห็นภาพหรือปรับค่าระหว่างกรอก</p><div class="scroll"><table class="g-tb"><thead><tr><th></th><th>Popup (T3)</th><th>Full page (T2)</th></tr></thead><tbody><tr><th>ใช้เมื่อ</th><td>กรอกช่องธรรมดาแล้วจบ</td><td>มีรูป ตัวเลื่อน หรือช่องที่ต้องดูคู่กัน</td></tr><tr><th>ตำแหน่งปุ่ม</th><td>แถบติดขอบล่าง ปุ่มลบแยกซ้าย</td><td>บรรทัดเดียวกับหัวข้อ ขวามือ</td></tr><tr><th>ใช้กับ</th><td>Goal, Project, Task, Routine, Library, Workout, Challenge, Recipe, Batch</td><td>Life area</td></tr></tbody></table></div></div>
+<div class="g-b"><h3><span class="g-n">R2</span>Always</h3><ul class="g-l"><li>การ์ดกว้างเต็มพื้นที่ และระยะขอบในเท่ากันทุกด้าน</li><li>เรื่องเดียวกันอยู่ในการ์ดเดียวกัน</li><li>สิ่งที่แก้ได้ต้องมีปุ่ม Edit ให้เห็น</li><li>การเพิ่มเปิดฟอร์มของตัวเอง ยกเว้น Task ที่พิมพ์ในรายการได้ทันที</li><li>ถามยืนยันก่อนลบ และมี Undo หลังลบ</li></ul></div>
+<div class="g-b"><h3><span class="g-n">R3</span>Never</h3><ul class="g-l"><li>เงา กรอบดำตอนพิมพ์ หรือแถบเตือนสีเหลือง</li><li>คำว่า optional ในชื่อช่อง</li><li>ปุ่มที่กดแล้วไม่เกิดอะไรขึ้น</li><li>ใช้อารมณ์เป็นคะแนน หรือใช้คำที่ทำให้รู้สึกผิดเมื่อทำไม่ครบ</li></ul></div>
+</section>
+</main></div>
+<style>.g-l{margin:12px 0 0;padding-left:18px;display:grid;gap:8px;max-width:68ch}</style>
+<script type="application/json" id="smp">/*SAMPLE*/</script>
+<script>
+const T=[
+['Every page','ทุกหน้า',[['Dashboard','','dashboard']],['เมนูอยู่ซ้าย บนมือถือย้ายไปเป็นแถบเลื่อนด้านบน','หัวหน้าเพจ: ชื่อหมวด ชื่อหน้า คำอธิบาย และปุ่มทางขวา','ทางไปหน้าเต็มอยู่ที่หัวการ์ดของเรื่องนั้น เป็น See more ขวาสุด','Jot it down ลอยมุมขวาล่างทุกหน้า']],
+['Full-page form','Life area',[['Edit life area','[data-a=aedit]','life']],['Cancel, Save, Remove อยู่บรรทัดหัวข้อ ขวามือ','การ์ดเดียว กว้างเต็ม แบ่ง 2 คอลัมน์','มีลิงก์กลับหน้าก่อนอยู่บนสุด']],
+['Popup form','ฟอร์มส่วนใหญ่',[['New goal','[data-a=new][data-c=goals]','goals'],['Edit goal','[data-a=openg],#view [data-a=edit][data-c=goals]','goals']],['หัวข้อติดบน ปุ่มติดล่าง เลื่อนเฉพาะช่องกรอก','ตอนแก้ไข ปุ่ม Delete แยกอยู่ซ้าย','มือถือ: เลื่อนขึ้นจากขอบล่าง ปุ่มขยายเต็มแถบ']],
+['Confirm popup','ก่อนลบทุกครั้ง',[['Remove area','[data-a=aedit],[data-a=adel]','life']],['บอกชื่อสิ่งที่จะลบ และอะไรที่ยังอยู่','เริ่มโฟกัสที่ Cancel เพื่อกันกดพลาด']],
+['Overview with details','Life wheel',[['Life wheel','','life']],['เลือกหัวข้อด้วย badge ปุ่มเพิ่มต่อท้าย','ภาพรวมซ้าย รายละเอียดขวา ในการ์ดเดียว','ปุ่ม Edit อยู่ข้างชื่อหัวข้อ','เรื่องที่เกี่ยวข้องเป็นการ์ดแถวถัดไป']],
+['Canvas','Vision board',[['Vision board','','vision']],['เครื่องมือลอยกลางขอบล่างในเฟรม','หัวหน้าเพจเหลือแค่ตัวเลือกปี','มือถือ: toolbar อยู่ใต้พื้นที่งาน']],
+['List','ร่าง รอคุณตรวจ',[['Goals','','goals'],['Projects','','projects'],['Library','','library']],['ปุ่มเพิ่มอยู่ขวาบน เปิดฟอร์มแบบ pop up','การ์ด: ชื่อ สถานะ แถบความคืบหน้า แล้วรายละเอียดรอง','กดการ์ดเพื่อเปิดหน้ารายละเอียด']],
+['Detail','ร่าง รอคุณตรวจ',[['Goal','[data-a=openg]','goals'],['Project','[data-a=openp]','projects'],['Recipe','[data-a=ft][data-v=recipes],[data-a=openr]','ferment']],['ลิงก์กลับอยู่บนสุด ปุ่ม Edit อยู่ขวาบน','สิ่งที่เชื่อมกันแสดงพร้อมสีและรูปทรงของ Goal']],
+['Calendar and tables','ร่าง รอคุณตรวจ',[['Week','','plan'],['Today','','today'],['Year','','year'],['Habits','','habits']],['ปุ่มสลับมุมมองและลูกศรอยู่ขวาบน','วันนี้เป็นสีน้ำเงินเสมอ','มือถือ: แสดงทีละวัน ไม่ย่อทั้งตาราง']]];
+let mob=innerWidth<700;const SMP=JSON.parse(document.getElementById('smp').textContent);
+const put=(f,v)=>{f.srcdoc=SMP.replace('<body','<script>window.DS_SHOW='+JSON.stringify(v[1])+';location.hash='+JSON.stringify(v[2])+'<\/script><body')};
+const see=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){see.unobserve(e.target);put(e.target,T[+e.target.dataset.i][2][0])}}),{rootMargin:'600px'});
+document.getElementById('tl').innerHTML=T.map((t,i)=>'<article class="g-t" id="t'+(i+1)+'"><div class="g-d"><h3><span class="g-n">T'+(i+1)+'</span> '+t[0]+'</h3><p class="g-use">'+t[1]+'</p>'+(t[2].length>1?'<div class="chips" style="margin:12px 0 0" data-one>'+t[2].map((v,j)=>'<button class="chip" data-t="'+i+'" data-j="'+j+'" aria-pressed="'+(!j)+'">'+v[0]+'</button>').join('')+'</div>':'')+'<ul>'+t[3].map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="g-f"><iframe data-i="'+i+'" title="'+t[0]+'"></iframe></div></article>').join('');
+document.querySelectorAll('.g-f iframe').forEach(f=>see.observe(f));
+function fit(){document.querySelectorAll('.g-f').forEach(f=>{const w=mob?390:1280,h=mob?780:860,room=f.parentElement.querySelector('.g-d').getBoundingClientRect(),art=f.parentElement.clientWidth,av=innerWidth>=1100?art-324:art,z=Math.min(1,av/w),n=f.firstElementChild;n.style.cssText='width:'+w+'px;height:'+h+'px;transform:scale('+z+')';f.style.height=h*z+'px';f.style.width=mob?w*z+'px':'';f.classList.toggle('m',mob)})}
+const dev=()=>document.querySelectorAll('#dev button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='1')===mob));dev();fit();addEventListener('resize',fit);
+document.addEventListener('click',e=>{const b=e.target.closest('[aria-pressed]');if(!b)return;const g=b.closest('[data-one]');if(g)g.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b));else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+if(b.dataset.m){mob=b.dataset.m==='1';fit()}if(b.dataset.t){const f=document.querySelector('#t'+(+b.dataset.t+1)+' iframe');see.unobserve(f);put(f,T[b.dataset.t][2][b.dataset.j])}});
+</script>
+</body></html>

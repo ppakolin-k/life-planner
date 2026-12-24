@@ -1,0 +1,32 @@
+
+(()=>{const t=todayS(),w=mon(t),a=n=>add(t,n),T=(id,o)=>S.tasks[id]={date:t,created:1,...o};
+S.projects.p1={name:'Portfolio site',status:'Active'};
+T('a',{title:'Send design review notes',done:true});T('b',{title:'Book dentist'});T('c',{title:'Update case study cover',project:'p1'});
+T('d',{title:'Stand-up',time:'09:00',end:'09:30',done:true});T('e',{title:'Design review',time:'10:00',end:'11:30',project:'p1'});T('f',{title:'Lunch with Mint',time:'12:30'});T('g',{title:'Pilates',time:'18:30',end:'19:30'});
+S.routines.r1={title:'Morning reset',freq:'Every morning',time:'07:00',steps:[{id:'1',n:'Glass of water'},{id:'2',n:'Stretch 10 min'},{id:'3',n:'Plan the day'}],done:{[t]:{1:true,2:true}}};
+S.routines.r2={title:'Weekly tidy',freq:'Every week',steps:[{id:'1',n:'Clear the desk'},{id:'2',n:'Laundry'}],done:{}};
+const H=habits();for(let i=0;i<9;i++){const h={};H.forEach((x,k)=>{if((i+k)%3||(i>0&&k===0))h[x.id]=true});S.days[a(-i)]={h}}
+S.days[t]={...S.days[t],top3:['Finish the review deck','Call the bank','Gym'],top3d:[true],note:'Slow morning, good focus after ten.'};
+['Pilates','Run','Yoga','Pilates','Run','Strength','Pilates'].forEach((x,i)=>S.workouts['w'+i]={type:x,date:i?t.slice(0,8)+pad(i*2):t,min:45});
+})();
+
+(()=>{const t=todayS(),a=n=>add(t,n);
+S.goals.g1={name:'Half marathon',area:'health',year:2027,status:'In progress',current:12,target:21,unit:'km',start:'2027-01-05',due:'2027-06-20',next:'Run 14 km'};
+S.goals.g2={name:'Emergency fund',area:'money',year:2027,status:'In progress',current:60000,target:60000,unit:'THB',due:'2027-09-30'};
+S.goals.g3={name:'Portfolio refresh',area:'work',year:2027,status:'Not started',due:'2027-03-31'};
+S.projects.p2={name:'Kitchen shelf',status:'Someday',area:'home',due:'2027-04-10'};
+S.challenges.c1={name:'30 days no sugar',rule:'No added sugar',status:'Active',start:a(-8),len:30,done:[a(-8),a(-7),a(-6),a(-4),a(-3),a(-1),t]};
+S.library.l1={name:'Grid systems',type:'Book',topic:'Design',status:'Learning',hours:6,rating:4,started:t,notes:'Columns first, then content.'};S.library.l2={name:'Motion course',type:'Course',status:'Saved'};
+S.notes.n1={title:'Trip ideas',body:'Slow trains, small towns, one good bookshop.',updated:Date.now(),project:'p1'};
+S.tasks.i1={title:'Buy film',date:'',created:2};S.tasks.n1={title:'Send invoice',date:a(1),created:3,project:'p1'};S.tasks.n2={title:'Groceries',date:a(2),time:'11:00',created:3};
+S.pins.x1={yr:2027,k:'txt',text:'Swim in the sea every month',ar:1,c:3,w:16,x:6,y:8,z:1};S.pins.x2={yr:2027,k:'txt',text:'More paper, less phone',ar:1,c:1,w:18,x:30,y:16,z:2};
+})();
+
+(()=>{const t=todayS(),a=n=>add(t,n);S.goals.g1.color=2;S.goals.g3.color=0;S.goals.g3.why='A body of work I am glad to show.';S.goals.g3.next='Pick three case studies';
+S.projects.p1.goal='g3';S.projects.p1.due='2027-02-15';S.tasks.r1={title:'Easy run 5 km',date:a(1),time:'07:00',goal:'g1',created:4};S.tasks.r2={title:'Buy running socks',date:a(-2),goal:'g1',created:4};S.tasks.r3={title:'Book a race',date:'',goal:'g1',created:5};
+S.config.main={...(S.config.main||{}),habits:habits().map(h=>({...h,goals:h.id==='steps'||h.id==='sleep'?['g1']:[]}))};
+S.checkins[a(-1)]={mood:4,energy:4};S.checkins[a(-2)]={mood:2,energy:2};S.checkins[t]={mood:3,energy:2};
+S.weeks[isoKey(a(-7))]={focus:'Finish the outline',win:'Sent the draft early',lesson:'Mornings are for deep work',rating:4}})();
+
+(()=>{S.recipes.s1={name:'Sample ginger brew',kind:'Kombucha',stage:'F2',status:'Testing',base:'Tea',vol:500,notes:'Made-up recipe for the design system.',items:[{n:'Black tea',w:300},{n:'Ginger juice',w:40},{n:'Sugar',w:25}],trials:[{id:'t1',name:'Test 1',items:[{n:'Black tea',w:280},{n:'Ginger juice',w:60}],change:'More ginger',result:'Sharper'}]};
+S.batches.b1={name:'Sample batch',recipe:'s1',status:'F2',f2:add(todayS(),-2),f2d:4}})();
