@@ -68,7 +68,7 @@ nav a{min-height:38px}
 main{padding:44px 48px 112px}
 body[data-w=center] main{margin-inline:auto}body[data-w=full] main{max-width:none}
 body:not([data-w=full]):is([data-r=plan],[data-r=year],[data-r=vision]) main{max-width:1400px}}
-body[data-r=login] nav{display:none}body[data-r=login] .app{grid-template-columns:minmax(0,1fr)}body[data-r=login] main{margin:0 auto}
+body[data-r=login] #nav{display:none}body[data-r=login] .app{grid-template-columns:minmax(0,1fr)}body[data-r=login] main{margin:0 auto}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;padding-bottom:20px;margin-bottom:var(--g4);border-bottom:1px solid var(--ink)}
 .sub{color:var(--mut);margin-top:12px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
@@ -313,7 +313,15 @@ fieldset{border:0;padding:0;margin:0}fieldset legend{font-size:var(--f2);font-we
 .soft{margin-top:16px;padding:14px;border-radius:var(--r-m);background:var(--bg2);font-size:var(--f2)}.soft .li{padding:6px 0;font-size:var(--f2)}.soft .li:last-child{border:0}
 .more{font-size:var(--f2)}a.more{color:var(--cobalt);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
 .due1{display:flex;gap:10px;align-items:baseline}
-@media(max-width:899px){nav a[href="#dashboard"]{order:-3}nav a[href="#today"]{order:-2}nav a[href="#plan"]{order:-1}}
+/* phone and tablet: a bar with the name and one menu button; the menu fills the screen */
+#mbtn{display:none}#mbtn .mx,#mbtn[aria-expanded=true] .mo{display:none}#mbtn[aria-expanded=true] .mx{display:inline}
+@media(max-width:899px){#nav{display:block;padding:0;overflow:visible}#nav:not(.open)>:not(.nbar){display:none}
+.nbar{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 6px 0 var(--g3)}.nbar .brand{display:block;font-size:var(--f3);font-weight:600;line-height:24px;padding:0}
+#mbtn{display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:0;background:none}#mbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#nav.open{position:fixed;inset:0;z-index:19;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:0 var(--g1);overflow:auto;overscroll-behavior:contain;border:0;padding:0 var(--g3) calc(var(--g3) + env(safe-area-inset-bottom,0px))}
+#nav.open .nbar{position:sticky;top:0;z-index:1;grid-column:1/-1;margin:0 calc(var(--g3)*-1) var(--g1);background:var(--page);border-bottom:1px solid var(--line)}
+#nav.open .grp{display:block;grid-column:1/-1;margin:var(--g2) 12px var(--g0);color:var(--mut)}#nav.open a[href="#dashboard"]{grid-column:1/-1}html:has(#nav.open){overflow:hidden}}
+@media(max-width:899px) and (prefers-reduced-motion:no-preference){#nav.open{animation:navin .16s ease-out}@keyframes navin{from{opacity:0}}}
 @media(min-width:900px){nav a{min-height:36px}.grp{margin-top:16px}#wbtn{margin-top:20px}}
 @media(min-width:900px) and (min-height:980px){#wbtn{margin-top:auto}}
 
@@ -392,7 +400,7 @@ h2.lwn{margin:0;padding:6px 0 0;border:0;font-size:var(--f4);overflow-wrap:anywh
 </head>
 <body data-r="login">
 <div class="app">
-<nav id="nav" aria-label="Sections"><div class="brand">Life Planner</div><a href="#dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg>Dashboard</a><p class="grp">Design my life</p><a href="#life"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></svg>Life wheel</a><a href="#vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 2.500-2.500L20 17M15 8.500h.01"/></svg>Vision board</a><p class="grp">Goals</p><a href="#goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-3 4 3 4H5"/></svg>Goals</a><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg>Projects</a><p class="grp">Planner</p><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg>Today</a><a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Plan</a><a href="#year"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 12h12M4 18h7"/></svg>Year</a><a href="#habits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.500"/></svg>Habits</a><a href="#routines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/></svg>Routines</a><a href="#notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 12h6M9 16h6"/></svg>Notes</a><p class="grp">Reflection</p><a href="#reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>Reviews</a><a href="#stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Year in numbers</a><p class="grp">My spaces</p><a href="#ferment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-4 5v8h12v-8l-4-5V3M6 15h12"/></svg>Ferment</a><a href="#library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM9 4h4v16H9zM14.500 5l3.800-1 3 15.500-3.800.800z"/></svg>Library</a><a href="#workouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10M4 9v6M17 7v10M20 9v6M7 12h10"/></svg>Workouts</a><a href="#challenges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v4M8 20h8"/></svg>Challenges</a><button id="wbtn" data-a="width" title="Switch between centered and full-width pages"></button></nav>
+<nav id="nav" aria-label="Sections"><div class="nbar"><div class="brand">Life Planner</div><button id="mbtn" type="button" data-a="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mo" d="M4 7h16M4 12h16M4 17h16"/><path class="mx" d="M6 6l12 12M18 6 6 18"/></svg></button></div><a href="#dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg>Dashboard</a><p class="grp">Design my life</p><a href="#life"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></svg>Life wheel</a><a href="#vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 2.500-2.500L20 17M15 8.500h.01"/></svg>Vision board</a><p class="grp">Goals</p><a href="#goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-3 4 3 4H5"/></svg>Goals</a><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg>Projects</a><p class="grp">Planner</p><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg>Today</a><a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Plan</a><a href="#year"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 12h12M4 18h7"/></svg>Year</a><a href="#habits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.500"/></svg>Habits</a><a href="#routines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/></svg>Routines</a><a href="#notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 12h6M9 16h6"/></svg>Notes</a><p class="grp">Reflection</p><a href="#reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>Reviews</a><a href="#stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Year in numbers</a><p class="grp">My spaces</p><a href="#ferment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-4 5v8h12v-8l-4-5V3M6 15h12"/></svg>Ferment</a><a href="#library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM9 4h4v16H9zM14.500 5l3.800-1 3 15.500-3.800.800z"/></svg>Library</a><a href="#workouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10M4 9v6M17 7v10M20 9v6M7 12h10"/></svg>Workouts</a><a href="#challenges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v4M8 20h8"/></svg>Challenges</a><button id="wbtn" data-a="width" title="Switch between centered and full-width pages"></button></nav>
 <main><div id="view"><p class="muted">Loading your planner…</p></div></main>
 </div>
 <button id="fab" type="button" data-a="fab" aria-expanded="false" aria-controls="cap" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l.8-3.800L13.500 3.500a1.800 1.800 0 0 1 2.600 0l.4.4a1.800 1.800 0 0 1 0 2.600L6.800 16.200 3 17zM11.800 5.200l3 3"/></svg>Jot it down</button>
@@ -458,7 +466,7 @@ const loaded=new Set(),pend={},tmr={},chain={},gone=new Set();
 const t0=new Date().getFullYear();
 let Y=t0<2027?2027:t0,day=todayS(),wk=mon(todayS()),hm=todayS().slice(0,7),lf='All',ft='batches',q='',db=null,st='loading',dirty=false,undoBuf=null,sh=null,tt;
 let sb=null,needLogin=false,loginMsg='',uEmail='';
-let yv='months',yh='',la='',laD=null,rw=mon(todayS()),pv='week',pm=todayS().slice(0,7),sel=todayS(),showIn=false,adding=null,keepQa=false,openP=null,openN=null,openR=null,openG=null,hOpen='',navR='',nq='',bk={show:false,imp:null,msg:'',busy:false};
+let yv='months',yh='',la='',laD=null,rw=mon(todayS()),pv='week',pm=todayS().slice(0,7),sel=todayS(),showIn=false,adding=null,keepQa=false,openP=null,openN=null,openR=null,openG=null,hOpen='',nq='',bk={show:false,imp:null,msg:'',busy:false};
 const habits=()=>(S.config.main&&Array.isArray(S.config.main.habits)&&S.config.main.habits.length)?S.config.main.habits:DEFH;
 const areas=()=>{const a=S.config.main&&S.config.main.areas;return Array.isArray(a)&&a.length?a:DEFA};
 const aName=id=>{const a=areas().find(x=>x.id===id);return a?(a.n||'Area'):(id||'')};
@@ -831,11 +839,14 @@ function goalDetail(id){const x=S.goals[id],[p,l]=gProg(id),ps=Object.entries(S.
   +'<div><h2>Tasks</h2><div class="plist">'+ts.map(([tid,y])=>itemH(taskIt(tid,y),y.date||'',{noGoal:1,date:1})).join('')+addBox('g:'+id,'One small action')+'</div><p class="muted sm" style="margin-top:12px">Tasks without a day wait in the Inbox on Plan. Tasks inside a project show there.</p></div></div>'}
 
 const capShow=(on,back)=>{$('#cap').hidden=!on;$('#fab').setAttribute('aria-expanded',on);if(on)$('#capi').focus();else if(back)$('#fab').focus()};
+/* the full-screen menu below 900px; everything behind it is switched off while it is open */
+function menu(on,back){const n=$('#nav'),b=$('#mbtn');if(n.classList.contains('open')===on||on&&innerWidth>=900)return;if(on)capShow(false);n.classList.toggle('open',on);b.setAttribute('aria-expanded',on);b.setAttribute('aria-label',on?'Close menu':'Open menu');document.querySelector('main').inert=on;$('#fab').inert=on;n.scrollTop=0;if(back)b.focus()}
+matchMedia('(min-width:900px)').addEventListener('change',e=>{if(e.matches)menu(false)});
 function render(){if(vbDrag){dirty=true;return}const a=document.activeElement,qa=a&&a.id==='qa'?{k:a.dataset.qa,v:a.value}:null;if(!qa&&a&&$('#view').contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/^(checkbox|radio|file|button|submit)$/.test(a.type)){dirty=true;return}dirty=false;
-  $('#fab').hidden=needLogin;if(needLogin){capShow(false);$('#view').innerHTML=loginH();document.body.dataset.r='login';return}
+  $('#fab').hidden=needLogin;if(needLogin){menu(false);capShow(false);$('#view').innerHTML=loginH();document.body.dataset.r='login';return}
   keepQa=true;
   const r=route();document.querySelectorAll('#nav a').forEach(x=>x.toggleAttribute('aria-current',x.getAttribute('href')==='#'+r));
-  if(document.querySelector('#nav a[aria-current]')){const n=document.querySelector('#nav a[aria-current]');n.setAttribute('aria-current','page');if(navR!==r){navR=r;const m=$('#nav');if(innerWidth<900)m.scrollLeft=n.offsetLeft-m.offsetLeft-16}}
+  if(document.querySelector('#nav a[aria-current]')){const n=document.querySelector('#nav a[aria-current]');n.setAttribute('aria-current','page');}
   $('#view').innerHTML=banner()+V[r]();document.body.dataset.r=r;if(r==='life')drawWheel();keepQa=false;if(qa&&adding===qa.k){const n=$('#qa');if(n){n.value=qa.v;n.focus()}}}
 
 const verH=(rid,v)=>{const O=verOpts(rid);if(v&&!O.some(x=>x[0]===v))O.push([v,(sh&&sh.base.ver)||'Deleted test']);return O.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===(v||'')?' selected':'')+'>'+esc(x[1])+'</option>').join('')};
@@ -863,7 +874,7 @@ const preset=c=>({goals:{year:Y,status:'Not started',color:gFree(),area:route()=
 function toggleHabit(d,hid){const D=day0(d),h={...(D.h||{})};h[hid]=!h[hid];if(save('days',d,{...structuredClone(D),h}))render()}
 function toggleIn(c,id,d){const x=S[c][id];if(!x)return;const done=new Set(x.done||[]);done.has(d)?done.delete(d):done.add(d);if(save(c,id,{...structuredClone(x),done:[...done].sort()}))render()}
 
-document.addEventListener('click',e=>{const na=e.target.closest('#nav a,#view a[href="#goals"]');if(na){openP=null;openN=null;openR=null;openG=null;laD=null;adding=null;if(na.getAttribute('href')==='#'+route()){render();scrollTo(0,0)}return}
+document.addEventListener('click',e=>{if(e.target.closest('#mbtn')){menu(!$('#nav').classList.contains('open'));return}const na=e.target.closest('#nav a,#view a[href="#goals"]');if(na){menu(false);openP=null;openN=null;openR=null;openG=null;laD=null;adding=null;if(na.getAttribute('href')==='#'+route()){render();scrollTo(0,0)}return}
   const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,c=el.dataset.c,id=el.dataset.id;
   switch(a){
   case'bg':if(e.target===el)closeSheet();return;
@@ -981,6 +992,7 @@ for(const ev of['pointerup','pointercancel'])document.addEventListener(ev,()=>{p
 document.addEventListener('focusout',e=>{if(e.target.id==='qa'&&!keepQa&&!e.target.value.trim())adding=null;if(dirty){if(ptrDown)afterUp=true;else later()}});
 document.addEventListener('pointerdown',e=>{if(!$('#cap').hidden&&!e.target.closest('#cap,#fab'))capShow(false)});
 document.addEventListener('keydown',e=>{const el=e.target;
+  if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false,true);return}
   if(!$('#cap').hidden&&e.key==='Escape'){capShow(false,true);return}
   if(el.dataset&&el.dataset.ri&&e.key==='Enter'&&!e.isComposing){const[id,s,i,k]=el.dataset.ri.split('|');if(i!==''){e.preventDefault();const t=rSet(rCopy(id),s);if(k==='n')rFocus(id,s,i,'w');else if(t&&+i+1<t.items.length)rFocus(id,s,+i+1,'n');else{el.blur();rAdd(id,s)}}return}
   if(el.id==='capi'){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#cap').requestSubmit()}return}
@@ -1004,7 +1016,7 @@ document.addEventListener('dragstart',e=>{const el=e.target.closest&&e.target.cl
 document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('[data-drop]');if(z){e.preventDefault();e.dataTransfer.dropEffect='move'}setOver(z||null)});
 document.addEventListener('dragend',()=>setOver(null));
 document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('[data-drop]');setOver(null);if(!z)return;e.preventDefault();const id=e.dataTransfer.getData('text/plain'),x=S.tasks[id];if(!x)return;const d=z.dataset.drop;if((x.date||'')===d)return;if(save('tasks',id,{...structuredClone(x),date:d}))render()});
-addEventListener('hashchange',()=>{adding=null;laD=null;if(askFn)askEnd();if(sh)closeSheet();render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{menu(false);adding=null;laD=null;if(askFn)askEnd();if(sh)closeSheet();render();scrollTo(0,0)});
 
 /*PICKERS*/
 /* The real <select>, date and time inputs stay in the page, hidden, and keep the value. This draws our own control on top

@@ -112,7 +112,7 @@ document.querySelectorAll('[data-pk]').forEach(x=>{x.innerHTML=PV[x.dataset.pk](
 </script>
 <script>
 const T=[
-['Every page','ทุกหน้า',[['Dashboard','','dashboard']],['เมนูอยู่ซ้าย บนมือถือย้ายไปเป็นแถบเลื่อนด้านบน','หัวหน้าเพจ: ชื่อหมวด ชื่อหน้า คำอธิบาย และปุ่มทางขวา','ทางไปหน้าเต็มอยู่ที่หัวการ์ดของเรื่องนั้น เป็น See more ขวาสุด','Jot it down ลอยมุมขวาล่างทุกหน้า']],
+['Every page','ทุกหน้า',[['Dashboard','','dashboard'],['Mobile menu','#mbtn','dashboard',1]],['เมนูอยู่ซ้าย บนมือถือเป็นแถบชื่อ Life Planner กับปุ่ม hamburger กดแล้วเมนูเปิดเต็มหน้า แบ่ง 2 คอลัมน์ตามหมวด','หัวหน้าเพจ: ชื่อหมวด ชื่อหน้า คำอธิบาย และปุ่มทางขวา','ทางไปหน้าเต็มอยู่ที่หัวการ์ดของเรื่องนั้น เป็น See more ขวาสุด','Jot it down ลอยมุมขวาล่างทุกหน้า']],
 ['Full-page form','Life area',[['Edit life area','[data-a=aedit]','life']],['Cancel, Save, Remove อยู่บรรทัดหัวข้อ ขวามือ','การ์ดเดียว กว้างเต็ม แบ่ง 2 คอลัมน์','มีลิงก์กลับหน้าก่อนอยู่บนสุด']],
 ['Popup form','ฟอร์มส่วนใหญ่',[['New goal','[data-a=new][data-c=goals]','goals'],['Edit goal','[data-a=openg],#view [data-a=edit][data-c=goals]','goals']],['หัวข้อติดบน ปุ่มติดล่าง เลื่อนเฉพาะช่องกรอก','ตอนแก้ไข ปุ่ม Delete แยกอยู่ซ้าย','ช่องเลือกและวันที่ใช้ C11 ถึง C14 ไม่ใช้ของเบราว์เซอร์','มือถือ: เลื่อนขึ้นจากขอบล่าง ปุ่มขยายเต็มแถบ']],
 ['Confirm popup','ก่อนลบทุกครั้ง',[['Remove area','[data-a=aedit],[data-a=adel]','life']],['บอกชื่อสิ่งที่จะลบ และอะไรที่ยังอยู่','เริ่มโฟกัสที่ Cancel เพื่อกันกดพลาด']],
@@ -129,6 +129,6 @@ document.querySelectorAll('.g-f iframe').forEach(f=>see.observe(f));
 function fit(){document.querySelectorAll('.g-f').forEach(f=>{const w=mob?390:1280,h=mob?780:860,room=f.parentElement.querySelector('.g-d').getBoundingClientRect(),art=f.parentElement.clientWidth,av=innerWidth>=1100?art-324:art,z=Math.min(1,av/w),n=f.firstElementChild;n.style.cssText='width:'+w+'px;height:'+h+'px;transform:scale('+z+')';f.style.height=h*z+'px';f.style.width=mob?w*z+'px':'';f.classList.toggle('m',mob)})}
 const dev=()=>document.querySelectorAll('#dev button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='1')===mob));dev();fit();addEventListener('resize',fit);
 document.addEventListener('click',e=>{const b=e.target.closest('[aria-pressed]');if(!b)return;const g=b.closest('[data-one]');if(g)g.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b));else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
-if(b.dataset.m){mob=b.dataset.m==='1';fit()}if(b.dataset.t){const f=document.querySelector('#t'+(+b.dataset.t+1)+' iframe');see.unobserve(f);put(f,T[b.dataset.t][2][b.dataset.j])}});
+if(b.dataset.m){mob=b.dataset.m==='1';fit()}if(b.dataset.t){const f=document.querySelector('#t'+(+b.dataset.t+1)+' iframe');const v=T[b.dataset.t][2][b.dataset.j];if(v[3]&&!mob){mob=true;dev();fit()}see.unobserve(f);put(f,v)}});
 </script>
 </body></html>
