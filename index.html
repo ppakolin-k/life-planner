@@ -335,7 +335,7 @@ button.hi{width:24px;min-width:0;height:24px;min-height:0;margin:-2px 0;padding:
 @media(max-width:899px){button.hi{width:32px;height:32px;margin:-6px 0}}
 #tipb{position:fixed;z-index:30;width:max-content;max-width:min(280px,calc(100vw - 24px));padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);box-shadow:var(--sh-float);font-family:var(--font);font-size:var(--f2);font-weight:400;line-height:1.65;text-wrap:pretty;pointer-events:none}#tipb[hidden]{display:none}
 /* current, target and unit read as one line */
-.prg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(104px,.8fr);align-items:center;gap:var(--g1)}.prg>span:not(.pk){color:var(--mut)}
+.trk{margin-top:var(--g2)}.prg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(104px,.8fr);align-items:center;gap:var(--g1)}.prg>span:not(.pk){color:var(--mut)}
 /* a new life area, made without leaving the form */
 #nab{margin-top:var(--g2);padding:var(--g3);border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}#nab>label:first-child{margin-top:0}#nab .sws span{background:var(--bg)}#nab .row{justify-content:flex-end;margin-top:var(--g3)}
 .gh .gm{width:.6em;height:.6em;margin-right:.28em;vertical-align:.04em;stroke-width:1}
@@ -501,7 +501,7 @@ const HELP={goals:{name:'สิ่งที่อยากทำให้สำ�
 area:'ด้านของชีวิตที่ Goal นี้อยู่ สีและรูปทรงของด้านจะแสดงหน้าชื่อ Goal และงานที่ผูกกับ Goal นี้ แก้ชื่อ สี และรูปทรงได้ที่หน้า Life wheel',
 status:'ตอนนี้ Goal นี้อยู่ขั้นไหน ถ้าเลือก Done หรือ Dropped จะไม่แสดงใน Dashboard แต่ยังอยู่ในหน้า Goals',
 start:'วันที่เริ่ม และวันที่อยากทำให้เสร็จ ใช้วาดเส้นเวลาในหน้า Year และดูว่าความคืบหน้าทันเวลาไหม',
-current:'ช่องแรกคือตอนนี้ทำได้เท่าไร ช่องที่สองคืออยากไปให้ถึงเท่าไร เช่น 12 of 21 km ถ้าวัดเป็นตัวเลขไม่ได้ ให้เว้นว่าง แอปจะนับจากงานที่ทำเสร็จแทน',
+current:'ช่องแรกคือตอนนี้ทำได้เท่าไร ช่องที่สองคืออยากไปให้ถึงเท่าไร เช่น 12 of 21 km ถ้าไม่ใส่ตัวเลข แอปจะนับจากงานที่ทำเสร็จแทน',
 why:'เหตุผลที่ Goal นี้สำคัญกับคุณ เก็บไว้อ่านตอนหมดแรง',
 year:'ปีที่ Goal นี้แสดง ถ้าเปลี่ยนปี Goal จะย้ายไปอยู่ในปีนั้น'}};
 /* Fields a form cannot be saved without. Everything else may stay empty and gets no mark. */
@@ -936,7 +936,7 @@ function arAdd(){const i=$('#na-n'),n=i.value.trim();if(!n){reqErr(i,'Enter a na
 const INFO='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.300"/><path d="M8 7.500v3.500M8 5v.01"/></svg>';
 const withHelp=(c,k,l,h)=>{const t=(HELP[c]||{})[k];return t&&h?h.replace(/^<(label|span)\b[\s\S]*?<\/\1>/,m=>'<div class="lb'+(k==='area'?' pd':'')+'">'+m+'<button type="button" class="hi" data-help="'+esc(t)+'" aria-label="'+esc(l+': '+t)+'">'+INFO+'</button></div>'):h.replace(/^<span class="lbt"[\s\S]*?<\/span>/,m=>'<div class="lb pd">'+m+'</div>')};
 function openSheet(c,id,pre){const x=id?(S[c][id]||{}):(pre||{});sh={c,id,base:x};
-  $('#sheet').innerHTML='<div class="sheet" data-a="bg"><form id="sf"><div class="shh"><h3>'+(id?'Edit ':'New ')+N[c]+'</h3></div><div class="shb">'+F[c].map(([k,l,t,o])=>withHelp(c,k,l,field(k,l,t,o,x[k]))).join('')+'</div><div class="shf">'+(id?'<button type="button" class="dng" data-a="shdel">Delete</button>':'')+'<button type="button" data-a="shclose">Cancel</button><button class="pri" type="submit">'+(id?'Save':'Create')+'</button></div></form></div>';
+  $('#sheet').innerHTML='<div class="sheet" data-a="bg"><form id="sf"><div class="shh"><h3>'+(id?'Edit ':'New ')+N[c]+'</h3></div><div class="shb">'+F[c].map(([k,l,t,o])=>{const h=withHelp(c,k,l,field(k,l,t,o,x[k])),n=v=>v!==''&&v!=null;return t==='prog'&&!n(x[k])&&!n(x.target)?'<button type="button" class="addb trk" data-a="track">'+PLUS+'Track with a number</button><div id="trk" hidden>'+h+'</div>':h}).join('')+'</div><div class="shf">'+(id?'<button type="button" class="dng" data-a="shdel">Delete</button>':'')+'<button type="button" data-a="shclose">Cancel</button><button class="pri" type="submit">'+(id?'Save':'Create')+'</button></div></form></div>';
   $('#sheet').hidden=false;const f=$('#sf input,#sf select,#sf textarea');if(f)f.focus()}
 function closeSheet(){$('#sheet').hidden=true;$('#sheet').innerHTML='';sh=null;if(dirty)render()}
 const preset=c=>({goals:{year:Y,status:'Not started',area:route()==='life'?la:areas()[0].id,start:todayS()},challenges:{len:30,start:todayS(),status:'Active'},workouts:{date:route()==='today'?day:todayS(),type:'Walk',int:'3'},library:{status:'Learning',type:'Book',started:todayS()},recipes:{kind:'Kombucha',stage:'F2',status:'To do'},batches:{status:'F1',f1:todayS(),f1d:7},tasks:{date:route()==='plan'?sel:day},routines:{freq:FREQ[0],status:'Active',steps:[]},projects:{status:'Active',area:''}})[c];
@@ -947,6 +947,7 @@ function toggleIn(c,id,d){const x=S[c][id];if(!x)return;const done=new Set(x.don
 document.addEventListener('click',e=>{if(e.target.closest('#mbtn')){menu(!$('#nav').classList.contains('open'));return}const na=e.target.closest('#nav a,#view a[href="#goals"]');if(na){menu(false);openP=null;openN=null;openR=null;openG=null;laD=null;adding=null;if(na.getAttribute('href')==='#'+route()){render();scrollTo(0,0)}return}
   const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,c=el.dataset.c,id=el.dataset.id;
   switch(a){
+  case'track':el.remove();$('#trk').hidden=false;$('#f-current').focus();return;
   case'arpick':arPick(el.dataset.v);return;case'arnew':arOpen();return;case'arno':arShut(true);return;case'arok':arAdd();return;
   case'bg':if(e.target===el)closeSheet();return;
   case'dprev':day=add(day,-1);break;case'dnext':day=add(day,1);break;case'dtoday':day=todayS();break;
