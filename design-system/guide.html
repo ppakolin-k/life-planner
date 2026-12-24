@@ -111,14 +111,14 @@ document.querySelectorAll('[data-pk]').forEach(x=>{x.innerHTML=PV[x.dataset.pk](
 </script>
 <script>
 const T=[
-['Every page','ทุกหน้า',[['Dashboard','','dashboard'],['Mobile menu','#mbtn','dashboard',1]],['เมนูอยู่ซ้าย บนมือถือเป็นแถบชื่อ Life Planner กับปุ่ม hamburger กดแล้วเมนูเปิดเต็มหน้า แบ่ง 2 คอลัมน์ตามหมวด','หัวหน้าเพจ: ชื่อหมวด ชื่อหน้า คำอธิบาย และปุ่มทางขวา','ทางไปหน้าเต็มอยู่ที่หัวการ์ดของเรื่องนั้น เป็น See more ขวาสุด','Jot it down ลอยมุมขวาล่างทุกหน้า']],
+['Every page','ทุกหน้า',[['Dashboard','','dashboard'],['Mobile menu','#mbtn','dashboard',1]],['เมนูอยู่ซ้าย บนมือถือเป็นแถบชื่อ Life Planner กับปุ่ม hamburger กดแล้วเมนูเปิดเต็มหน้า แบ่ง 2 คอลัมน์ตามหมวด','หัวหน้าเพจ: ชื่อหมวด ชื่อหน้า คำอธิบาย และปุ่มทางขวา หน้าชั้นที่ 2 ใช้ลิงก์กลับแทนชื่อหมวด','ทางไปหน้าเต็มอยู่ที่หัวการ์ดของเรื่องนั้น เป็น See more ขวาสุด','Jot it down ลอยมุมขวาล่างทุกหน้า']],
 ['Full-page form','Life area',[['Edit life area','[data-a=aedit]','life']],['Cancel, Save, Remove อยู่บรรทัดหัวข้อ ขวามือ','การ์ดเดียว กว้างเต็ม แบ่ง 2 คอลัมน์','มีลิงก์กลับหน้าก่อนอยู่บนสุด']],
 ['Popup form','ฟอร์มส่วนใหญ่',[['New goal','[data-a=new][data-c=goals]','goals'],['Edit goal','[data-a=openg],#view [data-a=edit][data-c=goals]','goals']],['หัวข้อติดบน ปุ่มติดล่าง เลื่อนเฉพาะช่องกรอก','ตอนแก้ไข ปุ่ม Delete แยกอยู่ซ้าย','ช่องเลือกและวันที่ใช้ C11 ถึง C14 ไม่ใช้ของเบราว์เซอร์','มือถือ: เลื่อนขึ้นจากขอบล่าง ปุ่มขยายเต็มแถบ']],
 ['Confirm popup','ก่อนลบทุกครั้ง',[['Remove area','[data-a=aedit],[data-a=adel]','life']],['บอกชื่อสิ่งที่จะลบ และอะไรที่ยังอยู่','เริ่มโฟกัสที่ Cancel เพื่อกันกดพลาด']],
 ['Overview with details','Life wheel',[['Life wheel','','life']],['เลือกหัวข้อด้วย badge ปุ่มเพิ่มต่อท้าย','ภาพรวมซ้าย รายละเอียดขวา ในการ์ดเดียว','ปุ่ม Edit อยู่ข้างชื่อหัวข้อ','เรื่องที่เกี่ยวข้องเป็นการ์ดแถวถัดไป']],
 ['Canvas','Vision board',[['Vision board','','vision']],['เครื่องมือลอยกลางขอบล่างในเฟรม','หัวหน้าเพจเหลือแค่ตัวเลือกปี','มือถือ: toolbar อยู่ใต้พื้นที่งาน']],
 ['List','ร่าง รอคุณตรวจ',[['Goals','','goals'],['Projects','','projects'],['Library','','library']],['ปุ่มเพิ่มอยู่ขวาบน เปิดฟอร์มแบบ pop up','การ์ด: ชื่อ สถานะ แถบความคืบหน้า แล้วรายละเอียดรอง','กดการ์ดเพื่อเปิดหน้ารายละเอียด']],
-['Detail','ร่าง รอคุณตรวจ',[['Goal','[data-a=openg]','goals'],['Project','[data-a=openp]','projects'],['Recipe','[data-a=ft][data-v=recipes],[data-a=openr]','ferment']],['ลิงก์กลับอยู่บนสุด ปุ่ม Edit อยู่ขวาบน','สิ่งที่เชื่อมกันแสดงพร้อมสีและรูปทรงของ Goal']],
+['Detail','ร่าง รอคุณตรวจ',[['Goal','[data-a=openg]','goals'],['Project','[data-a=openp]','projects'],['Recipe','[data-a=ft][data-v=recipes],[data-a=openr]','ferment']],['ลิงก์กลับอยู่บนสุด แทนชื่อหมวด ไม่แสดงทั้งสองอย่าง ปุ่ม Edit อยู่ขวาบน','สิ่งที่เชื่อมกันแสดงพร้อมสีและรูปทรงของ Goal']],
 ['Calendar and tables','ร่าง รอคุณตรวจ',[['Week','','plan'],['Today','','today'],['Year','','year'],['Habits','','habits']],['ปุ่มสลับมุมมองและลูกศรอยู่ขวาบน','วันนี้เป็นสีน้ำเงินเสมอ','มือถือ: แสดงทีละวัน ไม่ย่อทั้งตาราง']]];
 let mob=innerWidth<700;const SMP=JSON.parse(document.getElementById('smp').textContent);
 const put=(f,v)=>{f.srcdoc=SMP.replace('<body','<script>window.DS_SHOW='+JSON.stringify(v[1])+';location.hash='+JSON.stringify(v[2])+'<\/script><body')};
