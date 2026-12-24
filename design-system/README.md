@@ -5,6 +5,7 @@
 ## How it stays in step with the app
 - สไตล์ทั้งหมดอยู่ใน `../index.html` ที่เดียว หน้า Style guide คัดลอกมาตอน build ห้ามแก้ใน `design-system/index.html`
 - แก้แอปหรือแก้ `guide.html` แล้วรันจากโฟลเดอร์ `life-planner`: `python3 design-system/build.py`
+- `fonts/` คือ IBM Plex Sans Thai และ Inter ตัวจริงจาก Google Fonts (สัญญาอนุญาต OFL) ฝังใน Style guide ตอน build เพื่อให้เห็นฟอนต์จริงเสมอ
 - `seed.js` เป็นข้อมูลสมมติทั้งหมด ห้ามใส่ข้อมูลจริง เพราะ repo เป็น public
 
 ## Foundations

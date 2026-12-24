@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Life Planner design system</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/*FONTS*/</style>
 <!-- The app's own styles, copied in by build.py. Edit them in ../index.html, never here. -->
 <style>/*APP_CSS*/</style>
 <!-- Layout of this guide only -->
@@ -19,7 +17,7 @@ main{max-width:1320px}
 .g-b{margin-top:var(--g5)}.g-b>h3{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}.g-n{font-size:var(--f1);color:var(--mut);font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
 .g-b>p{max-width:68ch;color:var(--mut);font-size:var(--f2);margin-bottom:var(--g3)}
 .g-sw{display:grid;gap:var(--g3);grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}.g-sw i{display:block;height:72px;border:1px solid var(--line);border-radius:var(--r-m);margin-bottom:8px}.g-sw b,.g-sw span{display:block;font-size:var(--f2)}.g-sw span{color:var(--mut)}
-.g-row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px var(--g4);align-items:center;padding:var(--g3) 0;border-bottom:1px solid var(--line)}@media(min-width:700px){.g-row{grid-template-columns:200px minmax(0,1fr)}}.g-row:first-of-type{border-top:1px solid var(--ink)}.g-row>span{font-size:var(--f2);color:var(--mut)}.g-row>span b{color:var(--ink);display:block}
+.g-row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px var(--g4);align-items:center;padding:var(--g3) 0;border-bottom:1px solid var(--line)}@media(min-width:700px){.g-row{grid-template-columns:200px minmax(0,1fr)}}.g-row:first-of-type{border-top:1px solid var(--ink)}.g-row>span{font-size:var(--f2);color:var(--mut)}.g-ty{display:grid;gap:var(--g2)}.g-ty p{margin:0}.g-ty h1:first-child{padding-top:.2em}.g-row>span b{color:var(--ink);display:block}
 .g-two{display:grid;gap:var(--g3);grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.g-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .g-ics{display:grid;gap:var(--g2);grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.g-ic{display:grid;justify-items:center;gap:8px;font-size:var(--f1);color:var(--mut);text-align:center}.g-ic svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .g-gm .gm{width:28px;height:28px}
@@ -45,14 +43,15 @@ main{max-width:1320px}
 <div class="g-b"><h3><span class="g-n">F2</span>Colours</h3><p>น้ำเงินใช้กับสิ่งที่กดหรือกำลังเลือก เขียวใช้กับสิ่งที่ทำเสร็จ แดงใช้กับการลบและข้อผิดพลาดเท่านั้น</p><div class="g-sw">
 <div><i style="background:var(--cobalt)"></i><b>Cobalt</b><span>#4059DB ปุ่มหลัก</span></div><div><i style="background:var(--lime)"></i><b>Lime</b><span>#B7D653 เสร็จแล้ว</span></div><div><i style="background:var(--orange)"></i><b>Orange</b><span>#F07855 ถึงกำหนด</span></div><div><i style="background:var(--coral)"></i><b>Coral</b><span>#D95A78</span></div><div><i style="background:var(--violet)"></i><b>Violet</b><span>#9B80D8</span></div><div><i style="background:var(--sticky)"></i><b>Sticky</b><span>#FFE45C กระดาษโน้ต</span></div><div><i style="background:var(--dng)"></i><b>Danger</b><span>#B42318 ลบ, ผิดพลาด</span></div></div></div>
 <div class="g-b"><h3><span class="g-n">F3</span>Goal marks</h3><p>แต่ละ Goal มีสีและรูปทรงประจำตัว ใช้คู่กันเสมอ เพื่อให้แยกได้โดยไม่ต้องพึ่งสีอย่างเดียว</p><div class="row g-gm" style="gap:24px">{{mark0}}{{mark1}}{{mark2}}{{mark3}}{{mark4}}{{mark5}}</div></div>
-<div class="g-b"><h3><span class="g-n">F4</span>Type</h3><p>Inter สำหรับอังกฤษ IBM Plex Sans Thai สำหรับไทย มี 6 ขนาด ส่วนหัวหน้าเพจยืดตามจอ</p>
-<div class="g-row"><span><b>Page title</b>38 ถึง 68 px</span><h1>วันพุธ Wednesday</h1></div>
-<div class="g-row"><span><b>Number</b>48 px</span><b class="big">2 / 11</b></div>
-<div class="g-row"><span><b>Day number</b>28 px</span><span style="font-size:var(--f5);font-weight:600;color:var(--ink)">24</span></div>
-<div class="g-row"><span><b>Section title</b>20 px, หนา</span><b style="font-size:var(--f4)">Current goals เป้าหมายตอนนี้</b></div>
-<div class="g-row"><span><b>Body and card title</b>16 px</span><p>Pick three case studies เลือกผลงาน 3 ชิ้น</p></div>
-<div class="g-row"><span><b>Buttons, labels, small text</b>14 px</span><p class="sm">Due Wed 31 Mar กำหนดวันพุธ</p></div>
-<div class="g-row"><span><b>Caption</b>12 px, ตัวพิมพ์ใหญ่</span><p class="cap" style="margin:0">This week</p></div></div>
+<div class="g-b"><h3><span class="g-n">F4</span>Type</h3><p>ไทยใช้ IBM Plex Sans Thai อังกฤษและตัวเลขใช้ Inter ตัวอย่างนี้ใช้ฟอนต์จริงและขนาดจริง</p>
+<div class="g-row"><span><b>Page title</b>38 ถึง 68 px, หนา 600</span><div class="g-ty"><h1>วันพุธที่ 24 ธันวาคม</h1><h1>Wednesday 24</h1></div></div>
+<div class="g-row"><span><b>Number</b>48 px, หนา 600</span><div class="g-ty"><b class="big">2 / 11</b></div></div>
+<div class="g-row"><span><b>Day number</b>28 px, หนา 600</span><div class="g-ty"><b style="font-size:var(--f5)">24 วันนี้</b><b style="font-size:var(--f5)">24 Today</b></div></div>
+<div class="g-row"><span><b>Section title</b>20 px, หนา 600</span><div class="g-ty"><h2 style="font-size:var(--f4);padding:0;border:0;margin:0">เป้าหมายตอนนี้ของฉัน</h2><h2 style="font-size:var(--f4);padding:0;border:0;margin:0">Current goals</h2></div></div>
+<div class="g-row"><span><b>Body and card title</b>16 px, หนา 400</span><div class="g-ty"><p>เลือกผลงาน 3 ชิ้น แล้วเขียนที่มาของแต่ละชิ้น</p><p>Pick three case studies and write their story</p></div></div>
+<div class="g-row"><span><b>Buttons, labels, small text</b>14 px, หนา 400 หรือ 500</span><div class="g-ty"><p style="font-size:var(--f2)">กำหนดส่งวันพุธที่ 31 มีนาคม</p><p style="font-size:var(--f2)">Due Wed 31 Mar</p></div></div>
+<div class="g-row"><span><b>Caption</b>12 px, หนา 600</span><div class="g-ty"><p class="cap" style="margin:0">สัปดาห์นี้</p><p class="cap" style="margin:0">This week</p></div></div>
+<div class="g-row"><span><b>Weights</b>มี 3 น้ำหนัก</span><div class="g-ty" style="font-size:var(--f4)"><span style="font-weight:400">เป้าหมายปีนี้ Regular 400</span><span style="font-weight:500">เป้าหมายปีนี้ Medium 500</span><span style="font-weight:600">เป้าหมายปีนี้ Semibold 600</span></div></div></div>
 <div class="g-b"><h3><span class="g-n">F5</span>Spacing</h3><p>การ์ดเล็กเว้น 16 px การ์ดใหญ่เว้น 24 px และลดเหลือ 16 px บนมือถือ เท่ากันทุกด้าน</p><div class="g-bar">
 <div class="g-row"><span><b>4</b>ชิ้นที่ติดกัน</span><i style="width:4px"></i></div><div class="g-row"><span><b>8</b>ระหว่างปุ่ม</span><i style="width:8px"></i></div><div class="g-row"><span><b>12</b>ในกลุ่มเดียวกัน</span><i style="width:12px"></i></div><div class="g-row"><span><b>16</b>ระหว่างการ์ด, ในการ์ดเล็ก</span><i style="width:16px"></i></div><div class="g-row"><span><b>24</b>ในการ์ดใหญ่</span><i style="width:24px"></i></div><div class="g-row"><span><b>40</b>ระหว่าง section</span><i style="width:40px"></i></div></div></div>
 <div class="g-b"><h3><span class="g-n">F6</span>Corners</h3><p>ยิ่งชิ้นใหญ่ มุมยิ่งโค้ง ส่วน pill ใช้กับ badge และปุ่มลอยเท่านั้น</p><div class="g-sw"><div><i style="border-radius:var(--r-s);background:var(--bg)"></i><b>4</b><span>ป้าย, checkbox</span></div><div><i style="border-radius:var(--r-m);background:var(--bg)"></i><b>6</b><span>ปุ่ม, ช่องกรอก</span></div><div><i style="border-radius:var(--r);background:var(--bg)"></i><b>8</b><span>การ์ด, pop up</span></div><div><i style="border-radius:var(--r-p);background:var(--bg)"></i><b>Pill</b><span>badge, Jot it down</span></div></div></div>
