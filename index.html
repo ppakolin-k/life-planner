@@ -377,7 +377,7 @@ h2.lwn{margin:0;padding:6px 0 0;border:0;font-size:var(--f4);overflow-wrap:anywh
 /* two months side by side for a start and an end, stacked on a phone, where the calendar covers the field and so repeats both dates on top */
 .pke{display:none}
 .pk2{display:flex}.pk2>div+div{border-left:1px solid var(--line)}
-.pkd{position:relative;isolation:isolate}.pkd.in:is(.mid,.sa,.sb)::before{content:"";position:absolute;z-index:-1;inset:calc((var(--c) - var(--i))/2) 0;background:var(--cobalt-l)}.pkd.in.sa::before{left:50%}.pkd.in.sb::before{right:50%}
+.pkd{position:relative;isolation:isolate}.pkd:is(.pkM,.pkA,.pkB)::before{content:"";position:absolute;z-index:-1;inset:calc((var(--c) - var(--i))/2) 0;background:var(--cobalt-l)}.pkd.pkA::before{left:50%}.pkd.pkB::before{right:50%}
 .pkr{display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg)}.pkr:hover{border-color:var(--line2)}.pkr:focus-within{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
 .pkr .pk{flex:1}.pkr .pkc,.pkr .pkc:focus-visible,.pkr .pk.on .pkc{min-height:42px;border:0;background:none;box-shadow:none}.pkr .pk.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--cobalt)}.pkr>svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.pkr .pk:first-child .pki{display:none}
 .pkf{display:flex;justify-content:center;border-top:1px solid var(--line)}.pkp .pkf button{color:var(--cobalt);font-weight:500}.pkp .pkf button:hover{color:var(--cobalt-d)}
@@ -1027,7 +1027,7 @@ function month(o,i){const f0=dt(o.base),f=new Date(f0.getFullYear(),f0.getMonth(
   return h+'</div></div>'}
 const cal=o=>(o.two?(o.nm?'<div class="pke">'+o.nm.map((x,i)=>'<button type="button" tabindex="-1" data-p="e'+i+'" aria-pressed="'+(i===o.at)+'"><small>'+x+'</small>'+(fmt(i?o.b:o.a)||'–')+'</button>').join('')+'</div>':'')+'<div class="pk2">'+month(o,0)+month(o,1)+'</div>':month(o,0))+'<div class="pkf"><button type="button" tabindex="-1" data-p="now">Today</button></div>';
 /* the light band between the two ends */
-const band=(el,a,b)=>{const ok=a&&b&&a<b;el.querySelectorAll('.pkd').forEach(x=>{const d=x.dataset.d;x.classList.toggle('mid',!!ok&&d>a&&d<b);x.classList.toggle('sa',!!ok&&d===a);x.classList.toggle('sb',!!ok&&d===b)})};
+const band=(el,a,b)=>{const ok=a&&b&&a<b;el.querySelectorAll('.pkd.in').forEach(x=>{const d=x.dataset.d;x.classList.toggle('pkM',!!ok&&d>a&&d<b);x.classList.toggle('pkA',!!ok&&d===a);x.classList.toggle('pkB',!!ok&&d===b)})};
 const list=(o,v,at)=>'<div class="pkl" role="listbox" id="pk-list">'+o.map(([k,t],i)=>'<div class="pko'+(i===at?' at':'')+'" role="option" data-i="'+i+'"'+(i===at?' id="pk-at"':'')+' aria-selected="'+(k===v)+'"><span>'+e2(t)+'</span>'+(k===v?I(IC.ok):'')+'</div>').join('')+'</div>';
 const time=v=>{const col=(n,k,l)=>'<div class="pkl" role="listbox" aria-label="'+l+'">'+Array.from({length:n},(_,i)=>'<div class="pko" role="option" data-'+k+'="'+p2(i)+'" aria-selected="'+(!!v&&v.split(':')[k==='h'?0:1]===p2(i))+'">'+p2(i)+'</div>').join('')+'</div>';return'<div class="pkt">'+col(24,'h','Hour')+col(60,'n','Minute')+'</div><div class="pkf"><button type="button" tabindex="-1" data-p="now">Now</button><button type="button" tabindex="-1" data-p="ok">OK</button></div>'};
 /* ---- control ---- */
