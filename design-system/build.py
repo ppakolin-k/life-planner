@@ -26,7 +26,7 @@ hook="""
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&!e.defaultPrevented){e.preventDefault();location.hash=a.getAttribute('href')}});
 (async()=>{const w=()=>new Promise(r=>setTimeout(r,80));await w();for(const x of (window.DS_SHOW||'').split(',').filter(Boolean)){const el=document.querySelector(x);if(el)el.click();await w()}if(document.activeElement)document.activeElement.blur();scrollTo(0,0)})();
 """
-k=s.rindex('\nrender();\n')+len('\nrender();\n');s=s[:k-len('render();\n')]+rd('seed.js')+'\nrender();\n'+hook+s[k:]
+k=s.rindex('\nrender();\n')+len('\nrender();\n');s=s[:k-len('render();\n')]+'if(!window.DS_EMPTY){'+rd('seed.js')+'\n}'+'\nrender();\n'+hook+s[k:]
 assert 'supabase.co' not in s and 'sb_publishable' not in s
 g=g.replace('/*SAMPLE*/',json.dumps(s,ensure_ascii=False).replace('</','<\\/').replace('<!--','<\\u0021--'))
 wr('index.html',g)
