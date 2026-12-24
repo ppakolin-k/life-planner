@@ -15,7 +15,8 @@ shapes=[star.group(1) if x.strip()=='STAR' else x.strip().strip("'") for x in re
 nav=re.search(r'<nav id="nav".*?</nav>',app,re.S).group(0)
 icons=''.join('<div class="g-ic">%s<span>%s</span></div>'%(a,b) for a,b in re.findall(r'<a href="#\w+">(<svg.*?</svg>)([^<]+)</a>',nav))
 mark=lambda i:'<svg class="gm k%d" viewBox="0 0 24 24" aria-hidden="true">%s</svg>'%(i,shapes[i])
-g=rd('guide.html').replace('/*FONTS*/',fonts).replace('/*APP_CSS*/',css).replace('<!--ICONS-->',icons)
+pk=re.search(r'/\*PICKERS\*/.*?/\*/PICKERS\*/',app,re.S).group(0)
+g=rd('guide.html').replace('/*APP_PICKERS*/',pk).replace('/*FONTS*/',fonts).replace('/*APP_CSS*/',css).replace('<!--ICONS-->',icons)
 g=re.sub(r'\{\{mark(\d)\}\}',lambda m:mark(int(m.group(1))),g)
 s,n=re.subn(r"const SB_URL='[^']*',SB_KEY='[^']*'","const SB_URL='',SB_KEY=''",app,count=1);assert n==1
 s=re.sub(r'<script src="https://cdn[^"]*"></script>\n?','',s)
