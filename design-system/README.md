@@ -22,14 +22,15 @@
 | รหัส | Template | ใช้กับ |
 |---|---|---|
 | T1 | Every page | ทุกหน้า |
-| T2 | Full-page form | Life area |
+| T2 | Full-page form | Life area, Odyssey plan |
 | T3 | Popup form | Goal, Project, Task, Routine, Library, Workout, Challenge, Recipe, Batch |
 | T4 | Confirm popup | ก่อนลบ |
 | T5 | Overview with details | Life wheel |
 | T6 | Canvas | Vision board |
-| T7 | List (ร่าง) | Goals, Projects, Library |
+| T7 | List (ร่าง) | Goals, Projects, Library, Values |
 | T8 | Detail (ร่าง) | Goal, Project, Recipe |
 | T9 | Calendar and tables (ร่าง) | Today, Plan, Year, Habits |
+| T10 | Compare side by side (ร่าง) | Odyssey plans |
 
 ## Rules
 1. **Popup เป็นหลัก** ใช้เต็มหน้าเมื่อต้องเห็นภาพหรือปรับค่าระหว่างกรอก
@@ -61,6 +62,8 @@
 27. รายการที่เรียงลำดับเองใช้ปุ่มเลื่อนขึ้นลง ไม่ใช้การลาก เพื่อให้กดได้บนมือถือและคีย์บอร์ด เลือกจากรายการสำเร็จรูปใช้ badge ใน popup แล้วเพิ่มคำของตัวเองต่อท้ายได้
 28. บันทึกตามวัน (check-in) เก็บเมื่อผู้ใช้กดเท่านั้น ไม่เตือน ทุกคำถามข้ามได้ กดซ้ำในวันเดียวกันคือแก้ของวันนั้น
 29. ข้อมูลของ Values อยู่ที่ `config/values` และ check-in อยู่ที่ `config/wc…` Goal เก็บรหัสของ Values ไว้ใน `vals`
+30. ฟอร์มเต็มหน้าที่พิมพ์ยาว (Odyssey plan): ไปหน้าอื่นแล้วกลับมา ข้อความต้องยังอยู่ กด Cancel ตอนมีการแก้ต้องถามก่อน
+31. Odyssey plans เก็บที่ `config/od<ปีเริ่ม>` มี `p1` ถึง `p3` Goal ที่สร้างจากแผนเก็บ `plan` เช่น `od2027.p2`
 
 ## Known gaps
 - Habits: เพิ่มแล้วแทรกรายการเปล่าทันที และชื่อแก้ได้โดยไม่มีปุ่ม Edit (ขัดข้อ 4 และ 5)

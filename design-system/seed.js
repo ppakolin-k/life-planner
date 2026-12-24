@@ -32,3 +32,6 @@ S.weeks[isoKey(a(-7))]={focus:'Finish the outline',win:'Sent the draft early',le
 S.batches.b1={name:'Sample batch',recipe:'s1',status:'F2',f2:add(todayS(),-2),f2d:4}})();
 S.config.values={list:[{id:'v1',n:'Freedom',why:'Choosing how I spend my day.',act:'Keep Friday afternoons free.'},{id:'v2',n:'Creativity'},{id:'v3',n:'Family'},{id:'v4',n:'Health',why:'Energy for everything else.'},{id:'v5',n:'Learning'},{id:'v6',n:'Slow living'}]};S.goals.g1.vals=['v4'];S.goals.g3.vals=['v2','v1'];
 S.config.wcA={d:'2026-10-12',yr:2027,at:1,all:'Busy, but calmer than spring.',next:'Leave work by six twice a week',areas:Object.fromEntries(areas().map((a,i)=>[a.id,{n:a.n,now:3+i%4,m:7,does:i?'':'Walks',going:''}]))};
+
+S.config.od2027={p1:{t:'Lead designer, slower weeks, half marathons',y:{0:'Finish the portfolio\nRun a half marathon',1:'Lead a small design team',2:'Four-day week\nTwo months in Japan',4:'Teach one course a year'},q:'Would leading mean I design less?\nWho would I learn from?',res:8,like:6,conf:8,coh:6},p2:{t:'A small kombucha bar by the sea',y:{0:'Sell at one weekend market',1:'Rent a tiny kitchen',3:'Open the bar'},q:'Can it pay for a normal life?',res:3,like:9,conf:4}};
+S.goals.g4={name:'Sell at one weekend market',area:'money',year:2027,status:'Not started',plan:'od2027.p2',created:6};
