@@ -16,17 +16,12 @@
 --dng:#B42318;--cobalt-d:#3246B4;--ink-coral:#111;--sticky-t:#5C5426;--sticky-l:#E0C431;
 --cobalt:#4059DB;--orange:#F07855;--lime:#B7D653;--coral:#D95A78;--violet:#9B80D8;--sticky:#FFE45C;
 --s0:#252525;--s1:var(--cobalt);--s2:var(--orange);--s3:var(--lime);--s4:var(--coral);--s5:var(--violet);--s6:var(--line2);
---sec:var(--cobalt);
 --r:8px;--r-s:4px;--r-m:6px;--r-p:999px;
 --f1:12px;--f2:14px;--f3:16px;--f4:20px;--f5:28px;--f6:48px;
 --g0:4px;--g1:8px;--g2:12px;--g3:16px;--g4:24px;--g5:40px;--gp:var(--g4);
 --font:Inter,"IBM Plex Sans Thai",system-ui,-apple-system,sans-serif;
 --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23252525' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.500 8.500l3 3L12.500 5'/%3E%3C/svg%3E")}
 @media(max-width:699px){:root{--gp:var(--g3)}}
-body:is([data-r=life],[data-r=vision]){--sec:var(--violet)}
-body:is([data-r=goals],[data-r=projects]){--sec:var(--orange)}
-body:is([data-r=reviews],[data-r=stats]){--sec:var(--coral)}
-body:is([data-r=library],[data-r=ferment],[data-r=challenges],[data-r=workouts]){--sec:var(--lime)}
 /* colour keys: used for tags, event markers and sticky notes */
 .k0{--k:var(--cobalt);--kt:#fff}.k1{--k:var(--orange);--kt:var(--ink)}.k2{--k:var(--lime);--kt:var(--ink)}.k3{--k:var(--coral);--kt:var(--ink-coral)}.k4{--k:var(--violet);--kt:var(--ink)}.k5{--k:var(--sticky);--kt:var(--ink)}.kn{--k:var(--track);--kt:var(--ink)}
 
@@ -42,7 +37,7 @@ p{margin:0}b{font-weight:600}
 mark{color:inherit;background:linear-gradient(-2deg,transparent 12%,var(--sticky) 13% 84%,transparent 85%);padding:0 .12em;margin:0 -.06em}
 .muted{color:var(--mut)}.sm{font-size:var(--f2)}
 .eyebrow,.cap,.lab,.grp{font-size:var(--f1);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:14px}.eyebrow svg{width:20px;height:20px;fill:var(--sec);flex:none}/* a page with a back link already says where it belongs */.bk+.top .eyebrow{display:none}
+.eyebrow{margin-bottom:var(--g1)}/* a page with a back link already says where it belongs */.bk+.top .eyebrow{display:none}
 .cap{color:var(--mut);margin-bottom:var(--g2)}
 .lab{padding-bottom:8px;border-bottom:1px solid var(--ink)}
 .big{display:block;font-weight:600;font-size:var(--f6);line-height:1;letter-spacing:-.04em}
@@ -551,10 +546,9 @@ const bDue=b=>{const r=bReady(b);return!!r&&r<=todayS()};
 const dots=n=>'<span class="dots" aria-label="'+(+n||0)+' of 5">'+[1,2,3,4,5].map(i=>'<span class="dot'+(i<=+n?' on':'')+'"></span>').join('')+'</span>';
 const barRow=(l,p,v)=>'<div class="br"><div class="row sp"><span>'+esc(l)+'</span><span class="muted">'+esc(v)+'</span></div><div class="bar"><span style="width:'+Math.max(0,Math.min(100,p))+'%"></span></div></div>';
 const STAR='<path d="M12 1l2.500 5 5.300-1.800L18 9.500l5 2.500-5 2.500 1.800 5.300-5.300-1.800L12 23l-2.500-5-5.300 1.800L6 14.500 1 12l5-2.500L4.200 4.200 9.500 6z"/>';
-const MARK={'Dashboard':'<path d="M1 1h22v22H1z"/>','Planner':'<circle cx="12" cy="12" r="11"/>','Design my life':'<path d="M1 18a11 11 0 0 1 22 0z"/>','Goals':'<path d="M12 2l11 20H1z"/>','Reflection':'<path d="M12 0l12 12-12 12L0 12z"/>','My spaces':STAR};
 const GRP=r=>({dashboard:'Dashboard',life:'Design my life',vision:'Design my life',goals:'Goals',projects:'Goals',reviews:'Reflection',stats:'Reflection',ferment:'My spaces',library:'My spaces',workouts:'My spaces',challenges:'My spaces'})[r]||'Planner';
 const BI=p=>'<svg class="bi" viewBox="0 0 16 16" aria-hidden="true"><path d="'+p+'"/></svg>',PLUS=BI('M8 3v10M3 8h10'),PEN=BI('M2.500 13.500l.6-3L10.700 2.900a1.400 1.400 0 0 1 2 0l.4.4a1.400 1.400 0 0 1 0 2L5.500 12.900zM9.300 4.300l2.400 2.400'),BACK=BI('M10 4 6 8l4 4'),DOWN=BI('M3.500 6 8 10.500 12.500 6'),TICK=BI('m3 8.500 3.500 3.500L13 5');
-const top=(t,s,r,e)=>{const g=GRP(route());return'<div class="top"><div><p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true">'+MARK[g]+'</svg>'+(e||g)+'</p><h1>'+t+'</h1>'+(s?'<p class="sub">'+s+'</p>':'')+'</div><div class="row">'+(r||'')+'</div></div>'};
+const top=(t,s,r,e)=>{const g=GRP(route());return'<div class="top"><div>'+((e||g)===t?'':'<p class="eyebrow">'+(e||g)+'</p>')+'<h1>'+t+'</h1>'+(s?'<p class="sub">'+s+'</p>':'')+'</div><div class="row">'+(r||'')+'</div></div>'};
 const years=()=>{const a=[];for(let y=2027;y<=Math.max(t0+1,2028,Y);y++)a.push(y);return a};
 const ySel=()=>'<select id="ysel" aria-label="Year">'+years().map(y=>'<option'+(y===Y?' selected':'')+'>'+y+'</option>').join('')+'</select>';
 const empty=t=>'<div class="empty">'+t+'</div>';
