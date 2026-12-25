@@ -41,3 +41,6 @@ S.goals.g4={name:'Sell at one weekend market',area:'money',year:2027,status:'Not
 S.config.odcA={src:pic(x=>{R(x,'#d9d4cc',0,0,480,360);R(x,'#6b5a48',40,250,400,14);R(x,'#f7f5f1',160,120,170,118);R(x,'#33302c',236,238,18,14);R(x,'#9aa58c',370,190,44,60)})};
 S.config.odcB={src:pic(x=>{R(x,'#bcd6e6',0,0,480,360);R(x,'#4f8fb3',0,210,480,70);R(x,'#ecdfc6',0,280,480,80);R(x,'#7a4a2b',90,190,130,100);R(x,'#c8553d',78,170,154,26);x.fillStyle='#f4c95d';x.beginPath();x.arc(360,110,40,0,7);x.fill()})};
 S.config.od2027.p1.pic='odcA';S.config.od2027.p2.pic='odcB'}
+
+/* good time journal */
+Object.entries({j1:[0,'Sketching at the cafe',9,8,'Nobody needed anything from me.'],j2:[-1,'Weekly report',3,2,'Three people asked for different numbers.'],j3:[-3,'Kombucha tasting',8,9,'With Mint. We talked about flavours for two hours.'],j4:[-4,'Sketching at the cafe',8,9],j5:[-6,'Long run',6,8],j6:[-8,'Weekly report',4,3],j7:[-9,'Helping a junior designer',8,7,'I like explaining why.'],j8:[-12,'Status meeting',2,3],j9:[-15,'Reading before bed']}).forEach(([k,[n,t,eng,en,note]],i)=>{S.journal[k]={d:add(todayS(),n),t,at:100-i,...(eng&&{eng}),...(en&&{en}),...(note&&{note})}});

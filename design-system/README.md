@@ -33,6 +33,7 @@
 | T10 | Compare options (ร่าง) | Odyssey plans |
 | T11 | Section header | Odyssey plans, Habits, Life wheel (Check-ins) |
 | T12 | Empty page | ทุกหน้าที่ยังไม่มีข้อมูล |
+| T13 | Log with patterns | Good time journal |
 
 ## Rules
 1. **Popup เป็นหลัก** ใช้เต็มหน้าเมื่อต้องเห็นภาพหรือปรับค่าระหว่างกรอก
@@ -76,6 +77,8 @@
 39. ตัวเลื่อนที่ข้ามได้เริ่มที่ 0 = Not rated และไม่เก็บค่า ห้ามเริ่มตรงกลาง (Odyssey)
 40. ฟอร์มเต็มหน้าที่ยาว แบ่งเป็น Overview แล้ว Details ในการ์ดเดียวกัน (เรื่องเดียวกัน = การ์ดเดียว) คั่นด้วยเส้นนอนเทาอ่อน `--line` ที่ไม่ชนขอบการ์ด
 41. เส้นเข้มใช้ใต้หัวหน้าเพจเท่านั้น ส่วนที่เป็นการ์ดไม่มีเส้นคั่นเหนือหัวข้อ หนึ่งส่วนหนึ่งการ์ด: หัวข้ออยู่ในการ์ด หลายการ์ดใต้หัวข้อเดียว: หัวข้ออยู่เหนือการ์ด (T11)
+42. Good time journal เก็บที่ `journal/<id>` = `{d,t,eng,en,note,at}` คะแนน 1 ถึง 10 ไม่ให้คะแนนคือไม่เก็บ ไม่มี streak ไม่มีการเตือน (T13) ตัวเลือก backup ของ mood ครอบคลุม journal ด้วย
+43. เมนู Design my life เรียงตาม flow: Life wheel, Good time journal, Values, Vision board, Odyssey plans ทำข้ามขั้นได้เสมอ ไม่บังคับลำดับ
 
 ## Known gaps
 - Habits: เพิ่มแล้วแทรกรายการเปล่าทันที และชื่อแก้ได้โดยไม่มีปุ่ม Edit (ขัดข้อ 4 และ 5)
