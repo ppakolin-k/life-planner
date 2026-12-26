@@ -910,7 +910,7 @@ const LSQ=['When did you last lose track of time?','What would you do if nobody 
 /* what one step gives to a later one: from, to, what */
 const LSL=[[0,4,'Parts of life to give more room'],[0,6,'Areas to focus on first'],[1,4,'What gives you energy'],[1,5,'Things worth doing more of'],[2,4,'What each plan should respect'],[2,6,'What guides your choices'],[3,4,'Pictures of the life you want'],[4,5,'Questions to test'],[4,6,'What the three plans share'],[5,6,'What you learned by trying']];
 const lsN=t=>{const i=LST.findIndex(x=>x.r===route()&&x.n===t);return i<0?'':'<span class="hn"><span class="vh">Step </span>'+(i+1)+'<span class="vh">: </span></span>'};
-let lsT='found';/* the open tab beside the board */
+let lsT='links',lsTf=false;/* the open tab beside the board; a card below opens its step at What you found, once */
 let lsD={};/* answers to quick questions not saved yet */
 let lsS=null;/* where the token stands: a step, or 'q0' to 'q2' for a small stop; nothing means the first step without an answer */
 /* what each step has found so far: lines of [label, words], goals made from it, pictures. y is the year of the wheel, board and plans. */
@@ -968,7 +968,7 @@ function lsWalk(a,b){const p=$('#lsr'),w=$('#lsw'),xy=c=>String(c)[0]==='q'?LSB.
   const L=p.getTotalLength(),N=240,P=Array.from({length:N+1},(_,i)=>p.getPointAtLength(L*i/N)),near=([x,y])=>P.reduce((m,q,i)=>{const d=(q.x-x)**2+(q.y-y)**2;return d<m[1]?[i,d]:m},[0,1e9])[0],i=near(xy(a)),j=near(xy(b)),k=$('.lsm').offsetWidth/1000,[ex,ey]=xy(b);
   const f=Array.from({length:25},(_,t)=>{const q=P[Math.round(i+(j-i)*t/24)];return{translate:(t===24?0:(q.x-ex)*k)+'px '+(t===24?0:(q.y-ey)*k)+'px'}});w.animate(f,{duration:Math.min(1100,350+Math.abs(j-i)*7),easing:'cubic-bezier(.45,.05,.3,1)'})}
 V.design=()=>{const F=LST.map((_,i)=>lsG(i)),has=i=>F[i].l.length>0,ok=i=>has(i)&&!!F[i].ok;let c=lsS;if(c==null){c=LST.findIndex((x,i)=>x.r&&!has(i));if(c<0)c=0}
-  const q=typeof c==='string'?+c[1]:-1,inn=LSL.filter(l=>l[1]===c),out=LSL.filter(l=>l[0]===c);
+  const q=typeof c==='string'?+c[1]:-1,inn=LSL.filter(l=>l[1]===c),out=LSL.filter(l=>l[0]===c),tb=lsTf?'found':lsT;
   const lk=(L,k)=>'<ul class="lsl">'+L.map(l=>'<li><button data-a="lsgo" data-i="'+l[k]+'"><i class="nn">'+(l[k]+1)+'</i><span><b>'+LST[l[k]].n+'</b><span class="muted sm">'+l[2]+'</span></span></button></li>').join('')+'</ul>';
   const hd=(cls,m,e,t)=>'<div class="lshd"><span class="lsmk '+cls+'" aria-hidden="true"><span class="lsq"><i></i><u>'+m+'</u></span></span><div><p class="muted sm">'+e+'</p><h2>'+t+'</h2></div></div>',li=(i,t)=>'<li>'+i+'<span>'+t+'</span></li>';
   /* one dot for each step, then arrows to the steps on either side of this space; at a quick question no dot is lit */
@@ -980,8 +980,8 @@ V.design=()=>{const F=LST.map((_,i)=>lsG(i)),has=i=>F[i].l.length>0,ok=i=>has(i)
   else{const x=LST[c],f=F[c],g=[...new Set(f.g||[])].slice(0,3),l=lsLand(c);
   side='<section class="lsd2" id="lsd" aria-label="Step '+(c+1)+'"><div>'+hd('k'+LSK[l]+' t'+l+(has(c)?' has':'')+(ok(c)?' ok':'')+(x.r?'':' soon'),c+1,'<span class="vh">Step '+(c+1)+', </span>'+'<span class="lsnb">'+lsShape(l)+LSB.land[l][0]+' ·</span> <span class="lsnb">'+x.n+'</span>',x.q)+'<p>'+x.d+'</p>'
   +(x.r?'<ul class="lsfa">'+li(CLOCK,x.t)+(ok(c)?li(lsStamp(),'<b>Discovered</b>'):li(SEAL,'Stamp when '+x.w))+'</ul><button class="pri" data-a="lsopen" data-r="'+x.r+'">'+(has(c)?'Open '+x.n:'Start activity')+'</button>':'<ul class="lsfa">'+li(CLOCK,'Not ready yet. It will open here later.')+'</ul>'+(LST[c+1]?'':'<button class="pri" data-a="lsopen" data-r="goals">Open Goals</button>'))+'</div>'
-  +'<div class="tabs" role="tablist" aria-label="More about this step">'+[['found','What you found'],['links','Connected steps']].map(([k,n])=>'<button role="tab" id="lst-'+k+'" data-a="lstab" data-v="'+k+'" aria-controls="lstp" aria-selected="'+(k===lsT)+'" tabindex="'+(k===lsT?0:-1)+'">'+n+'</button>').join('')+'</div>'
-  +'<div class="lstp" id="lstp" role="tabpanel" tabindex="0" aria-labelledby="lst-'+lsT+'">'+(lsT==='links'?(inn.length?'<h3>Builds on</h3>'+lk(inn,0):'')+(out.length?'<h3>Helps with</h3>'+lk(out,1):'')
+  +'<div class="tabs" role="tablist" aria-label="More about this step">'+[['links','Connected steps'],['found','What you found']].map(([k,n])=>'<button role="tab" id="lst-'+k+'" data-a="lstab" data-v="'+k+'" aria-controls="lstp" aria-selected="'+(k===tb)+'" tabindex="'+(k===tb?0:-1)+'">'+n+'</button>').join('')+'</div>'
+  +'<div class="lstp" id="lstp" role="tabpanel" tabindex="0" aria-labelledby="lst-'+tb+'">'+(tb==='links'?(inn.length?'<h3>Builds on</h3>'+lk(inn,0):'')+(out.length?'<h3>Helps with</h3>'+lk(out,1):'')
   :has(c)?'<dl>'+f.l.map(([k,v])=>'<div><dt>'+k+'</dt><dd class="pre">'+esc(v)+'</dd></div>').join('')+(g.length?'<div><dt>Goals from this</dt><dd>'+g.map(id=>'<button class="b-link vgl" data-a="openg" data-id="'+esc(id)+'">'+gm(id)+esc(S.goals[id].name||'Untitled goal')+'</button>').join('')+'</dd></div>':'')+'</dl>'+(f.p&&f.p.length?'<div class="lsi">'+f.p.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">').join('')+'</div>':'')
   :'<p class="muted">Nothing yet. '+(x.r?'What you write in '+x.n+' shows here.':'This step opens later.')+'</p>')+'</div>'+nx(c-1,c+1)+'</section>'}
   const got=LST.filter((x,i)=>has(i)).length;
@@ -1300,12 +1300,12 @@ document.addEventListener('click',e=>{if(e.target.closest('#mbtn')){menu(!$('#na
   case'odgoal':odGoal(id);return;
   case'odpk':{const i=$('#f-name');i.value=el.dataset.v;i.dispatchEvent(new Event('input',{bubbles:true}));$('#f-year').value=el.dataset.y;el.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));return}
   case'odgo':Y=+id.slice(2,6)||Y;odD=null;{const p=id.slice(7);odC='';odO=[...new Set([...odO,p])];addEventListener('hashchange',()=>odSee(p),{once:true});location.hash='odyssey'}return;
-  case'lsgo':{const v=el.dataset.i,was=lsS??+(($('.lsn[aria-pressed=true]')||{dataset:{i:0}}).dataset.i);lsS=v[0]==='q'?v:+v;lsY=null;if(el.classList.contains('lscd'))lsT='found';
+  case'lsgo':{const v=el.dataset.i,was=lsS??+(($('.lsn[aria-pressed=true]')||{dataset:{i:0}}).dataset.i);lsS=v[0]==='q'?v:+v;lsY=null;lsTf=el.classList.contains('lscd');
     if(lsPh()){const open=lsUp();document.activeElement.blur();if(!open){lsBy=el.classList.contains('lscd');lsIn=true;history.pushState({ls:1},'')}render();if(el.dataset.d&&open)(lsFoc(el)).focus({preventScroll:true,focusVisible:!e.detail});return}
     render();const n=$('#ls-'+lsS),d=$('#lsd'),R=e=>e.getBoundingClientRect();(el.closest('.lsnx')?lsFoc(el):n).focus({preventScroll:true,focusVisible:!e.detail});lsWalk(was,lsS);
     const T=R(d).top,go=(e,b)=>e.scrollIntoView({block:b,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     if(el.classList.contains('lscd')||R($('.lsp')).top<-120&&T<0)go($('.lsp'),'start');return}
-  case'lstab':lsT=el.dataset.v;render();$('#lst-'+lsT).focus({focusVisible:!e.detail});return;
+  case'lstab':lsT=el.dataset.v;lsTf=false;render();$('#lst-'+lsT).focus({focusVisible:!e.detail});return;
   case'lsx':if(lsUp())history.back();return;
   case'lsqs':{const q=+el.dataset.i,t=$('#lsqt').value.trim(),had=lsQn(q);if(!t){$('#lsqm').textContent='Write a few words first.';$('#lsqt').focus();return}
     if(!save('notes',had||newId(),{project:'',...(had?S.notes[had]:{}),title:LSQ[q],body:t,updated:Date.now()}))return;delete lsD[q];document.activeElement.blur();render();$('#lsqm').textContent='Saved in Notes.';$('[data-a=lsqs]').focus({preventScroll:true,focusVisible:!e.detail});return}
