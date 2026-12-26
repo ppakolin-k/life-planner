@@ -614,6 +614,7 @@ let yv='months',yh='',la='',laD=null,rw=mon(todayS()),pv='week',pm=todayS().slic
 const habits=()=>(S.config.main&&Array.isArray(S.config.main.habits)&&S.config.main.habits.length)?S.config.main.habits:DEFH;
 const areas=()=>{const a=S.config.main&&S.config.main.areas;return Array.isArray(a)&&a.length?a:DEFA};
 const aName=id=>{const a=areas().find(x=>x.id===id);return a?(a.n||'Area'):(id||'')};
+const imgBad=new Set();/* picture links that failed to load, left out of the journey board */
 const isImg=u=>/^https:\/\/\S+$/.test(u||'');
 const route=()=>{const h=location.hash.slice(1);return h==='week'?'plan':R.includes(h)?h:'dashboard'};
 
@@ -918,7 +919,7 @@ life(y){const w=(S.years[y]||{}).wheel||{},A=areas().map(a=>[a.n||'Area',w[a.id]
   return{l:[['Low right now',L('now',v=>v<=5,1)],['Matters most this year',L('m',v=>v>=7,-1)],['Scored',n?n+' of '+A.length+' areas':'']],ok:n===A.length,g:wcs().map(([,x])=>x.goal).filter(id=>S.goals[id])}},
 journal(){const E=Object.entries(S.journal),P=gjPat(E),t=l=>l.slice(0,3).map(o=>o.t).join(', ');return{l:[['Gives me energy',t(P.up)],['Drains me',t(P.down)],['Written',E.length?E.length+(E.length===1?' activity':' activities'):'']],ok:E.filter(([,x])=>x.en||x.eng).length>=3}},
 values(){const L=vals();return{l:[['Top '+Math.min(5,L.length),L.slice(0,5).map(v=>v.n).join(', ')]],ok:L.length>=5,g:Object.keys(S.goals).filter(id=>gVals(S.goals[id]).length&&S.goals[id].status!=='Dropped')}},
-vision(y){const D=S.years[y]||{},P=Object.values(S.pins).filter(p=>p&&p.yr===y),t=P.filter(p=>p.k==='txt'),n=P.length-t.length+(D.board||[]).length,m=t.length+(D.vision||[]).length;return{l:[['On the board',[n&&n+(n===1?' picture':' pictures'),m&&m+(m===1?' note':' notes')].filter(Boolean).join(', ')]],ok:n+m>=3,p:P.filter(p=>p.k!=='txt'&&p.src).slice(0,4).map(p=>p.src)}},
+vision(y){const D=S.years[y]||{},P=Object.values(S.pins).filter(p=>p&&p.yr===y),t=P.filter(p=>p.k==='txt'),n=P.length-t.length+(D.board||[]).length,m=t.length+(D.vision||[]).length;return{l:[['On the board',[n&&n+(n===1?' picture':' pictures'),m&&m+(m===1?' note':' notes')].filter(Boolean).join(', ')]],ok:n+m>=3,p:P.filter(p=>p.k!=='txt'&&p.src&&!imgBad.has(p.src)).slice(0,4).map(p=>p.src)}},
 odyssey(y){const D=S.config['od'+y]||{},W=['p1','p2','p3'].filter(p=>D[p]);return{l:[...W.map(p=>['Plan '+p[1],D[p].t]),['Still wondering',W.flatMap(p=>odL(D[p].q)).slice(0,2).join('\n')]],ok:W.length===3,g:W.flatMap(p=>odGoals('od'+y+'.'+p).map(([id])=>id))}}};
 const lsG=(i,y=Y)=>{const f=LST[i].r?lsF[LST[i].r](y):{l:[]};f.l=f.l.filter(x=>x[1]);return f};
 /* The drawing. Board units: 1000 wide, 930 high. The path is one ribbon cut into spaces; steps and stops stand on it. */
@@ -978,7 +979,7 @@ V.design=()=>{const F=LST.map((_,i)=>lsG(i)),has=i=>F[i].l.length>0,ok=i=>has(i)
   +'<div class="lsqf"><textarea id="lsqt" rows="6" placeholder="Write a few lines" aria-label="'+LSQ[q]+'" aria-describedby="lsqm">'+esc(lsD[q]??(S.notes[lsQn(q)]||{}).body??'')+'</textarea><div class="row"><button class="pri" data-a="lsqs" data-i="'+q+'">Save</button>'+(lsQn(q)?'<button class="b-link" data-a="lsnote" data-i="'+q+'">Open in Notes</button>':'')+'</div><p class="muted sm" id="lsqm" role="status"></p></div></div>'+nx(LSB.after[q],LSB.after[q]+1)+'</section>';
   else{const x=LST[c],f=F[c],g=[...new Set(f.g||[])].slice(0,3),l=lsLand(c);
   side='<section class="lsd2" id="lsd" aria-label="Step '+(c+1)+'"><div>'+hd('k'+LSK[l]+' t'+l+(has(c)?' has':'')+(ok(c)?' ok':'')+(x.r?'':' soon'),c+1,'<span class="vh">Step '+(c+1)+', </span>'+'<span class="lsnb">'+lsShape(l)+LSB.land[l][0]+' ·</span> <span class="lsnb">'+x.n+'</span>',x.q)+'<p>'+x.d+'</p>'
-  +(x.r?'<ul class="lsfa">'+li(CLOCK,x.t)+(ok(c)?li(lsStamp(),'<b>Discovered</b>'):li(SEAL,'Stamp when '+x.w))+'</ul><button'+(has(c)?'':' class="pri"')+' data-a="lsopen" data-r="'+x.r+'">'+(has(c)?'Open '+x.n:'Start activity')+'</button>':'<ul class="lsfa">'+li(CLOCK,'Not ready yet. It will open here later.')+'</ul>'+(LST[c+1]?'':'<button data-a="lsopen" data-r="goals">Open Goals</button>'))+'</div>'
+  +(x.r?'<ul class="lsfa">'+li(CLOCK,x.t)+(ok(c)?li(lsStamp(),'<b>Discovered</b>'):li(SEAL,'Stamp when '+x.w))+'</ul><button class="pri" data-a="lsopen" data-r="'+x.r+'">'+(has(c)?'Open '+x.n:'Start activity')+'</button>':'<ul class="lsfa">'+li(CLOCK,'Not ready yet. It will open here later.')+'</ul>'+(LST[c+1]?'':'<button class="pri" data-a="lsopen" data-r="goals">Open Goals</button>'))+'</div>'
   +'<div class="tabs" role="tablist" aria-label="More about this step">'+[['found','What you found'],['links','Connected steps']].map(([k,n])=>'<button role="tab" id="lst-'+k+'" data-a="lstab" data-v="'+k+'" aria-controls="lstp" aria-selected="'+(k===lsT)+'" tabindex="'+(k===lsT?0:-1)+'">'+n+'</button>').join('')+'</div>'
   +'<div class="lstp" id="lstp" role="tabpanel" tabindex="0" aria-labelledby="lst-'+lsT+'">'+(lsT==='links'?(inn.length?'<h3>Builds on</h3>'+lk(inn,0):'')+(out.length?'<h3>Helps with</h3>'+lk(out,1):'')
   :has(c)?'<dl>'+f.l.map(([k,v])=>'<div><dt>'+k+'</dt><dd class="pre">'+esc(v)+'</dd></div>').join('')+(g.length?'<div><dt>Goals from this</dt><dd>'+g.map(id=>'<button class="b-link vgl" data-a="openg" data-id="'+esc(id)+'">'+gm(id)+esc(S.goals[id].name||'Untitled goal')+'</button>').join('')+'</dd></div>':'')+'</dl>'+(f.p&&f.p.length?'<div class="lsi">'+f.p.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">').join('')+'</div>':'')
@@ -1436,7 +1437,7 @@ document.addEventListener('input',e=>{const el=e.target;
   const nd=setIn(S[c][id],p,v);if(c==='notes')nd.updated=Date.now();
   if(!save(c,id,nd,el.type==='range'?500:800))return;
   if(c==='years'&&p.startsWith('wheel.')){drawWheel();dirty=true}});
-document.addEventListener('error',e=>{const el=e.target;if(el&&el.tagName==='IMG'){const b=el.closest('.pin,.aimg');if(b)b.classList.add('bad')}},true);
+document.addEventListener('error',e=>{const el=e.target;if(el&&el.tagName==='IMG'){const b=el.closest('.pin,.aimg');if(b)b.classList.add('bad');const l=el.closest('.lsi,.lscd');if(l){imgBad.add(el.getAttribute('src'));el.remove();if(!l.children.length)l.remove()}}},true);
 document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='f-recipe'){const v=$('#f-test');if(v)v.innerHTML=verH(el.value,'');return}
   if(el.id==='wcmp'){wcp=el.value;el.blur();render();return}
